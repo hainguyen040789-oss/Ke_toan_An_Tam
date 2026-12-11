@@ -1,0 +1,229 @@
+<title>Từ chỉ gì?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: một cột như trang vở ô li; ba loại từ mang ba màu cố định (xanh dương, xanh lá, cam) xuyên suốt bài học và trò chơi */
+:root{
+  --paper:#fbfcff; --grid:#dfe7f6; --ink:#4b2a8c; --ink-soft:#6f5a9c;
+  --red:#d6363b; --star:#f4b400; --ok:#1f8a4c; --card:#ffffff; --line:#c9d3ea;
+  --key:#efeaf9; --key-press:#ddd2f3; --sel:#fff0b3;
+  --sv:#2563b8; --sv-bg:#e3eefc; --hd:#1f8a4c; --hd-bg:#e2f5ea; --dd:#c25a0c; --dd-bg:#fdebdc;
+  --f-display:"Baloo 2","Nunito",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1c2420; --grid:#26302b; --ink:#f1ecdf; --ink-soft:#b9b3a3;
+  --red:#ff7a6e; --star:#ffd24a; --ok:#6fd49a; --card:#232d28; --line:#3a4640;
+  --key:#2c3832; --key-press:#3a4a42; --sel:#5a4a12;
+  --sv:#8fbaf5; --sv-bg:#1f3350; --hd:#7ad7a0; --hd-bg:#1d3a2a; --dd:#f5a96b; --dd-bg:#46301c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1c2420; --grid:#26302b; --ink:#f1ecdf; --ink-soft:#b9b3a3;
+  --red:#ff7a6e; --star:#ffd24a; --ok:#6fd49a; --card:#232d28; --line:#3a4640;
+  --key:#2c3832; --key-press:#3a4a42; --sel:#5a4a12;
+  --sv:#8fbaf5; --sv-bg:#1f3350; --hd:#7ad7a0; --hd-bg:#1d3a2a; --dd:#f5a96b; --dd-bg:#46301c; color-scheme:dark}
+html,body{height:100%}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:17px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:16px 28px;
+}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:800;font-size:2.2rem;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:800;font-size:1.3rem;margin:4px 0 -4px}
+.sub{color:var(--ink-soft);margin:0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;font-weight:800}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.hint{text-align:center;color:var(--ink-soft);margin:0;font-weight:700}
+.msg{text-align:center;font-weight:800;font-size:1.1rem;margin:0;min-height:1.4em}
+.msg.bad{color:var(--red)} .msg.good{color:var(--ok)}
+
+/* Thẻ bài học cho từng loại từ */
+.learn{display:grid;gap:12px}
+.lt{border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}
+.lt b{font-family:var(--f-display);font-size:1.35rem;line-height:1.1}
+.lt p{margin:0;font-weight:700}
+.lt .ex{font-weight:800}
+.t0{background:var(--sv-bg);color:var(--sv)} .t1{background:var(--hd-bg);color:var(--hd)} .t2{background:var(--dd-bg);color:var(--dd)}
+.lt p.q{color:var(--ink)}
+
+.sent{font-family:var(--f-display);font-size:1.6rem;font-weight:800;text-align:center;margin:0;line-height:1.4;text-wrap:balance}
+.big-word{font-family:var(--f-display);font-size:clamp(2.2rem,10vw,3rem);font-weight:800;text-align:center;margin:0;line-height:1.15}
+.ask{font-family:var(--f-display);font-size:1.3rem;font-weight:800;text-align:center;margin:0;border-radius:12px;padding:6px 10px}
+button{font-family:var(--f-display);font-weight:800;cursor:pointer;border:none;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.opts{display:grid;gap:10px}
+.opt{font-size:1.4rem;padding:14px 8px;border-radius:14px}
+.opt.t0{background:var(--sv-bg);color:var(--sv)} .opt.t1{background:var(--hd-bg);color:var(--hd)} .opt.t2{background:var(--dd-bg);color:var(--dd)}
+.opt:active{filter:brightness(.95)}
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.w{background:var(--key);font-size:1.4rem;padding:8px 14px;border-radius:12px}
+.w:active{background:var(--key-press)}
+.w.plain{background:none;padding:8px 4px;cursor:default;color:var(--ink-soft)}
+.w.t0,.w.t1,.w.t2{cursor:default}
+.big{background:var(--ink);color:var(--paper);font-size:1.3rem;padding:14px 18px;border-radius:14px;width:100%}
+.ghost{background:var(--key);font-size:1.15rem;padding:12px 16px;border-radius:14px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu{display:grid;gap:12px}
+.mode{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.mode b{font-size:1.4rem}
+.mode small{font-family:var(--f-body);font-weight:700;color:var(--ink-soft);font-size:.95rem}
+.stars{font-size:2rem;text-align:center;letter-spacing:4px;word-break:break-all}
+table{width:100%;border-collapse:collapse}
+td{padding:6px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.note{font-size:.95rem;color:var(--ink-soft);margin:0}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(.92)}70%{transform:scale(1.04)}100%{transform:scale(1)}}}
+</style>
+
+<main id="app"></main>
+
+<script>
+const N_PL=12, N_TIM=8;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+const LOAI=['Sự vật','Hoạt động','Đặc điểm'];
+const TEN=['từ chỉ sự vật','từ chỉ hoạt động','từ chỉ đặc điểm'];
+// Mẹo nhận ra từng loại (dùng cả ở bài học và lời giải thích)
+const meo=(w,t)=>[
+  `“${w}” là tên người, con vật, đồ vật hoặc cây cối. Hỏi “Ai? Cái gì? Con gì? Cây gì?” là ra.`,
+  `Thêm “đang” vào trước: “đang ${w}” nghe hợp, nên là việc mình làm.`,
+  `Thêm “rất” vào trước: “rất ${w}” nghe hợp, nên là màu sắc, hình dáng hay tính nết.`][t];
+
+const TU=[
+  ...['quyển vở','con mèo','cây bàng','bông hoa','bác sĩ','chiếc xe đạp','cặp sách','cái bàn','ông bà','con cá','ngôi nhà','cái ô'].map(w=>[w,0]),
+  ...['chạy','nhảy dây','đọc sách','viết bài','quét nhà','hát','bơi','tưới cây','nấu cơm','đá bóng','ngủ','vẽ tranh'].map(w=>[w,1]),
+  ...['đỏ tươi','cao lớn','xinh xắn','chăm chỉ','ngoan ngoãn','nhanh nhẹn','mềm mại','tròn xoe','xanh biếc','hiền lành','ngọt lịm','thấp bé'].map(w=>[w,2]),
+];
+
+// Câu có gắn loại cho từng từ (null = không hỏi tới). Chỉ hỏi loại xuất hiện đúng 1 lần trong câu.
+const CAU=[
+  [['Bông hoa',0],['rất',null],['đỏ',2],['.',null]],
+  [['Bé',0],['đang',null],['quét nhà',1],['.',null]],
+  [['Chú gà trống',0],['gáy',1],['rất',null],['to',2],['.',null]],
+  [['Mẹ',0],['nấu',1],['cơm',0],['.',null]],
+  [['Bạn Lan',0],['rất',null],['chăm chỉ',2],['.',null]],
+  [['Con thỏ',0],['có',null],['bộ lông',0],['trắng muốt',2],['.',null]],
+  [['Em',0],['đọc',1],['truyện',0],['.',null]],
+  [['Quả bóng',0],['tròn',2],['lăn',1],['trên',null],['sân',0],['.',null]],
+  [['Cô giáo',0],['rất',null],['hiền',2],['.',null]],
+  [['Đàn chim',0],['bay',1],['trên',null],['bầu trời',0],['xanh',2],['.',null]],
+  [['Bố',0],['tưới',1],['cây',0],['trong',null],['vườn',0],['.',null]],
+  [['Chú chó',0],['nhỏ',2],['chạy',1],['quanh',null],['sân',0],['.',null]],
+];
+const joinCau=c=>c.map(x=>x[0]).join(' ').replace(' .','.');
+
+function genPL(){ return shuffle(TU).slice(0,N_PL).map(([w,t])=>({w,t,log:`${w}: ${LOAI[t].toLowerCase()}`})); }
+function genTim(){
+  return shuffle(CAU).slice(0,N_TIM).map(c=>{
+    const ok=[0,1,2].filter(t=>c.filter(x=>x[1]===t).length===1);
+    const t=ok[rnd(0,ok.length-1)], idx=c.findIndex(x=>x[1]===t);
+    return {c,t,idx,log:`${joinCau(c)} → ${c[idx][0]}`};
+  });
+}
+
+let S;
+const fresh=()=>({screen:'menu',mode:null,list:[],i:0,step:'',msg:'',msgCls:'',stars:0,tuSua:0,sai:0,tries:0,wrongIdx:[],log:[]});
+function start(d){ S=(d&&d.S)||fresh(); render(); }
+window.claude?.hot?.snapshot?.(()=>({S}));
+const cur=()=>S.list[S.i];
+function say(t,c){ S.msg=t; S.msgCls=c||''; }
+
+function beginMode(m){ S=fresh(); S.mode=m; S.screen='play'; S.list=m==='pl'?genPL():genTim(); S.step='chon'; render(); }
+
+function pickType(t){
+  const q=cur();
+  if(t===q.t) return finish(S.tries===0,true);
+  S.tries++;
+  if(S.tries>=2) return finish(false,false);
+  say(`Chưa đúng. Con thử mẹo: thêm “đang” hoặc “rất” vào trước xem nghe có hợp không 🔍`,'bad'); render();
+}
+function pickWord(i){
+  const q=cur();
+  if(i===q.idx) return finish(S.tries===0,true);
+  S.tries++; S.wrongIdx.push(i);
+  if(S.tries>=2) return finish(false,false);
+  const t=q.c[i][1];
+  say(t===null?`“${q.c[i][0]}” không phải từ con cần tìm. Con tìm lại nhé 🔍`:`“${q.c[i][0]}” là ${TEN[t]}. Con tìm ${TEN[q.t]} nhé 🔍`,'bad'); render();
+}
+function finish(clean,ok){
+  let kq;
+  if(ok&&clean){ S.stars++; kq='⭐'; say('Đúng rồi! Con được 1 ⭐','good'); }
+  else if(ok){ S.tuSua++; kq='🔍'; say('Giỏi! Con xem lại và sửa được rồi.','good'); }
+  else { S.sai++; kq='✗'; say('Chưa đúng. Con xem lời giải ở trên nhé.','bad'); }
+  S.log.push({p:cur().log,kq}); S.step='xong'; render();
+}
+function next(){
+  S.i++; S.tries=0; S.wrongIdx=[]; say('');
+  if(S.i>=S.list.length){ S.screen='end'; return render(); }
+  S.step='chon'; render();
+}
+
+function header(){
+  const n=S.list.length;
+  return `<div class="bar"><span class="chip">Câu ${Math.min(S.i+1,n)}/${n}</span><span class="chip">⭐ ${S.stars}</span><span class="chip">🔍 ${S.tuSua}</span><span class="chip">Sai ${S.sai}</span></div>`;
+}
+const nextBtn=()=>`<button class="big" data-act="next">${S.i+1<S.list.length?'Câu tiếp theo →':'Xem kết quả'}</button>`;
+
+function render(){
+  const app=document.getElementById('app'); let h='';
+  if(S.screen==='menu'){
+    h=`<h1>Từ chỉ gì?</h1>
+    <p class="sub">Tiếng Việt lớp 2: từ chỉ <b>sự vật</b>, từ chỉ <b>hoạt động</b>, từ chỉ <b>đặc điểm</b>. Đọc bài học trước, rồi chơi nhé!</p>
+    <h2>📖 Bài học</h2>
+    <div class="learn">
+      <div class="lt t0"><b>Từ chỉ sự vật</b><p class="q">Là tên của <b>người, con vật, đồ vật, cây cối</b>.</p><p class="q">Hỏi: <b>Ai? Cái gì? Con gì? Cây gì?</b></p><p class="ex">bạn Lan · con mèo · cái bàn · cây bàng</p></div>
+      <div class="lt t1"><b>Từ chỉ hoạt động</b><p class="q">Là <b>việc làm</b> của người, con vật.</p><p class="q">Hỏi: <b>Làm gì?</b> Mẹo: thêm <b>“đang”</b> vào trước → <i>đang chạy</i>.</p><p class="ex">chạy · đọc sách · quét nhà · bơi</p></div>
+      <div class="lt t2"><b>Từ chỉ đặc điểm</b><p class="q">Là <b>màu sắc, hình dáng, tính nết</b>, mùi vị…</p><p class="q">Hỏi: <b>Thế nào?</b> Mẹo: thêm <b>“rất”</b> vào trước → <i>rất cao</i>.</p><p class="ex">đỏ tươi · tròn xoe · chăm chỉ · ngọt lịm</p></div>
+    </div>
+    <h2>🎮 Trò chơi</h2>
+    <div class="menu">
+      <button class="mode" data-mode="pl"><b>🏷️ Phân loại từ</b><small>${N_PL} từ. Chọn: sự vật, hoạt động hay đặc điểm.</small></button>
+      <button class="mode" data-mode="tim"><b>🔎 Tìm từ trong câu</b><small>${N_TIM} câu. Chạm vào đúng từ được hỏi.</small></button>
+    </div>
+    <p class="note">Phụ huynh: ⭐ = đúng ngay; 🔍 = sai lần đầu nhưng bé tự sửa được; Sai = vẫn sai sau 2 lần. Cuối lượt có bảng ghi từng câu. Các câu đổi ngẫu nhiên mỗi lần chơi.</p>`;
+  } else if(S.screen==='play'){
+    const q=cur(); let body;
+    if(S.mode==='pl'){
+      body = S.step==='chon'
+        ? `<p class="hint">Từ này là từ chỉ gì?</p><p class="big-word pop">${q.w}</p><div class="opts">${LOAI.map((l,i)=>`<button class="opt t${i}" data-t="${i}">${l}</button>`).join('')}</div>`
+        : `<p class="big-word">${q.w}</p><p class="ask t${q.t}">${TEN[q.t]}</p><p class="hint">${meo(q.w,q.t)}</p>${nextBtn()}`;
+    } else {
+      const words=q.c.map(([w,t],i)=>{
+        if(w==='.') return `<span class="w plain">.</span>`;
+        if(S.step==='xong') return `<span class="w ${t===null?'plain':'t'+t}">${w}</span>`;
+        return `<button class="w" data-w="${i}">${w}</button>`;
+      }).join('');
+      body = S.step==='chon'
+        ? `<p class="ask t${q.t}">Chạm vào ${TEN[q.t]}</p><div class="words pop">${words}</div>`
+        : `<div class="words">${words}</div><p class="hint">Màu: <span style="color:var(--sv)">sự vật</span> · <span style="color:var(--hd)">hoạt động</span> · <span style="color:var(--dd)">đặc điểm</span></p><p class="hint">${meo(q.c[q.idx][0],q.t)}</p>${nextBtn()}`;
+    }
+    h=`${header()}<div class="card">${body}<p class="msg ${S.msgCls}">${S.msg}</p></div><button class="ghost" data-act="menu">← Về trang đầu</button>`;
+  } else {
+    const n=S.list.length, perfect=S.sai===0;
+    h=`<h1>${perfect?'Tuyệt vời! 🎉':'Xong rồi!'}</h1>
+    <div class="card"><div class="stars">${'⭐'.repeat(S.stars)||'—'}</div>
+    <p class="msg ${perfect?'good':''}">${S.stars}/${n} đúng ngay · ${S.tuSua} tự sửa · ${S.sai} sai</p>
+    <p class="hint">${perfect?'Con phân biệt rất giỏi!':'Con đọc lại bài học ở trang đầu rồi chơi lại nhé.'}</p></div>
+    <div class="card"><b>Bảng ghi cho phụ huynh</b><table>${S.log.map(r=>`<tr><td>${r.p}</td><td>${r.kq}</td></tr>`).join('')}</table></div>
+    <div class="two"><button class="big" data-mode="${S.mode}">Chơi lại</button><button class="ghost" data-act="menu">Trang đầu</button></div>`;
+  }
+  app.innerHTML=h;
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.mode) beginMode(b.dataset.mode);
+  else if(b.dataset.t) pickType(+b.dataset.t);
+  else if(b.dataset.w) pickWord(+b.dataset.w);
+  else if(b.dataset.act==='next') next();
+  else if(b.dataset.act==='menu'){ S=fresh(); render(); }
+});
+
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
