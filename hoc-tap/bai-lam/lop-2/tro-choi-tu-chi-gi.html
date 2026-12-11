@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trò chơi: Từ chỉ gì?</title>
+<meta name="claude:search" content="Trò chơi phân loại từ chỉ sự vật, từ chỉ hoạt động và từ chỉ đặc điểm cho học sinh lớp 2, theo sách Tiếng Việt 2 Kết nối tri thức. Bé bấm chọn thẻ từ rồi xếp vào giỏ, làm thám tử tìm từ bị xếp sai và tìm từ trong câu. Rèn thói quen Đọc đề – Làm – Kiểm tra lại, đúng hết màn mới được thưởng sao.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg: light-dark(#fff6e0, #161229);
+  --dot: light-dark(#ffe2a6, #261f45);
+  --card: light-dark(#ffffff, #261f44);
+  --ink: light-dark(#2b2340, #f4f0ff);
+  --muted: light-dark(#5b5373, #c8c0e4);
+  --line: light-dark(#e2d2ad, #4b4273);
+  --shadow: light-dark(#e9d9b3, #0c0919);
+  --sv: light-dark(#105f9c, #7ccbff);
+  --sv-bg: light-dark(#e0f2ff, #11314a);
+  --hd: light-dark(#9c4700, #ffb866);
+  --hd-bg: light-dark(#ffedd8, #45280a);
+  --dd: light-dark(#7a2fb5, #d7adff);
+  --dd-bg: light-dark(#f4e8ff, #371c52);
+  --ok: light-dark(#17783a, #6ee79c);
+  --ok-bg: light-dark(#ddf7e6, #10391f);
+  --bad: light-dark(#b3261e, #ff9a90);
+  --bad-bg: light-dark(#ffe3e0, #4a1714);
+  --warn: light-dark(#8a5300, #ffd27a);
+  --warn-bg: light-dark(#fff2d1, #42330c);
+  --accent: light-dark(#c8432f, #ff9488);
+  --accent-ink: light-dark(#ffffff, #23101a);
+  --go: light-dark(#1f7a45, #4fd387);
+  --go-ink: light-dark(#ffffff, #0b2416);
+  --sel: light-dark(#fff3b0, #4d4410);
+  --sel-line: light-dark(#d79f00, #ffd84d);
+}
+@supports not (color: light-dark(#000, #fff)) {
+  :root{
+    --bg:#fff6e0; --dot:#ffe2a6; --card:#ffffff; --ink:#2b2340; --muted:#5b5373; --line:#e2d2ad; --shadow:#e9d9b3;
+    --sv:#105f9c; --sv-bg:#e0f2ff; --hd:#9c4700; --hd-bg:#ffedd8; --dd:#7a2fb5; --dd-bg:#f4e8ff;
+    --ok:#17783a; --ok-bg:#ddf7e6; --bad:#b3261e; --bad-bg:#ffe3e0; --warn:#8a5300; --warn-bg:#fff2d1;
+    --accent:#c8432f; --accent-ink:#ffffff; --go:#1f7a45; --go-ink:#ffffff; --sel:#fff3b0; --sel-line:#d79f00;
+  }
+}
+html[data-theme="light"]{ color-scheme: light; }
+html[data-theme="dark"]{ color-scheme: dark; }
+
+*{ box-sizing: border-box; }
+body{
+  margin:0;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 2px, transparent 2.6px);
+  background-size: 26px 26px;
+  color: var(--ink);
+  font-family: "Baloo 2", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+.wrap{ max-width: 920px; margin: 0 auto; padding: 12px 12px 40px; }
+h1, h2, h3{ line-height: 1.2; }
+
+/* Thanh trên cùng */
+.topbar{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  background: var(--card); border:3px solid var(--line); border-radius:20px;
+  padding:8px 12px; box-shadow: 0 4px 0 var(--shadow); margin-bottom:14px;
+}
+.brand{ display:flex; align-items:center; gap:8px; font-weight:800; font-size:26px; }
+.brand .c1{ color: var(--sv); } .brand .c2{ color: var(--hd); } .brand .c3{ color: var(--dd); }
+.stats{ display:flex; flex-wrap:wrap; gap:6px; }
+.pill{
+  background: var(--bg); border:2px solid var(--line); border-radius:999px;
+  padding:2px 12px; font-weight:700; font-size:16px; white-space:nowrap;
+}
+
+/* Khung màn chơi */
+.panel{
+  background: var(--card); border:3px solid var(--line); border-radius:24px;
+  padding:14px; box-shadow: 0 6px 0 var(--shadow);
+}
+.lv-title{ display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:0 0 6px; }
+.lv-title h2{ margin:0; font-size:27px; }
+.lv-title h2:focus{ outline:none; }
+.lv-badge{ background: var(--accent); color: var(--accent-ink); border-radius:12px; padding:2px 12px; font-weight:800; font-size:17px; }
+
+/* Nhân vật và bong bóng lời nói */
+.say{ display:flex; align-items:flex-start; gap:12px; margin:10px 0; }
+.avatar{ flex: 0 0 auto; width:76px; height:76px; }
+.avatar svg{ width:100%; height:100%; display:block; }
+.bubble{
+  flex:1; min-width:0; position:relative;
+  background: var(--bg); border:3px solid var(--line); border-radius:18px; padding:10px 14px;
+}
+.bubble::before{
+  content:""; position:absolute; left:-12px; top:24px;
+  border-style:solid; border-width:9px 12px 9px 0; border-color: transparent var(--line) transparent transparent;
+}
+.bubble .who{ display:block; font-weight:800; font-size:16px; color: var(--muted); }
+
+/* Các bước */
+.steps{ list-style:none; display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:8px 0 4px; }
+.step{
+  display:inline-flex; align-items:center; gap:4px;
+  padding:3px 12px; border-radius:999px; font-size:16px; font-weight:700;
+  background: var(--bg); border:2px solid var(--line); color: var(--muted);
+}
+.step.done{ background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.step.now{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.step svg{ width:16px; height:16px; }
+
+/* Thẻ từ */
+.card{
+  font: inherit; font-size:21px; font-weight:700; color: var(--ink);
+  background: var(--card); border:3px solid var(--line); border-radius:14px;
+  min-height:50px; min-width:48px; padding:4px 16px;
+  box-shadow: 0 4px 0 var(--shadow); cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap;
+  transition: transform .15s ease;
+  touch-action: manipulation;
+}
+button.card:hover:not(:disabled){ transform: translateY(-2px); }
+.card.sel{
+  background: var(--sel); border-color: var(--sel-line);
+  transform: translateY(-4px) rotate(-2deg);
+  animation: nay .55s ease-in-out infinite alternate;
+}
+@keyframes nay{ from{ transform: translateY(-2px) rotate(-2deg); } to{ transform: translateY(-6px) rotate(2deg); } }
+.card:disabled{ cursor:default; }
+.card.ok{ border-color: var(--ok); background: var(--ok-bg); }
+.card.bad{ border-color: var(--bad); background: var(--bad-bg); }
+.card .mk{ display:inline-flex; }
+.card .mk svg{ width:18px; height:18px; }
+.card.ok .mk{ color: var(--ok); } .card.bad .mk{ color: var(--bad); }
+.card .to{ flex-basis:100%; text-align:center; font-size:15px; font-weight:700; color: var(--bad); line-height:1.1; }
+button:focus-visible{ outline: 4px solid var(--sel-line); outline-offset: 2px; }
+
+/* Khay thẻ */
+.tray-box{ border:3px dashed var(--line); border-radius:18px; padding:10px; margin:12px 0; background: var(--bg); }
+.tray-title{ font-weight:800; font-size:18px; margin-bottom:6px; color: var(--muted); }
+.tray{ display:flex; flex-wrap:wrap; gap:10px; min-height:52px; align-items:center; }
+.tray-empty{ margin:0; color: var(--muted); }
+
+/* Giỏ */
+.sv{ --x: var(--sv); --x-bg: var(--sv-bg); }
+.hd{ --x: var(--hd); --x-bg: var(--hd-bg); }
+.dd{ --x: var(--dd); --x-bg: var(--dd-bg); }
+.baskets{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:10px; }
+.basket{ border:3px solid var(--x); border-radius:20px; padding:8px; background: var(--x-bg); min-width:0; }
+.basket-btn{
+  width:100%; display:flex; align-items:center; gap:10px;
+  font: inherit; color: var(--x); background: var(--card);
+  border:3px solid var(--x); border-radius:14px; min-height:62px; padding:6px 10px;
+  cursor:pointer; text-align:left; box-shadow: 0 3px 0 var(--shadow);
+  touch-action: manipulation;
+}
+.basket-btn:disabled{ cursor:default; }
+.basket-btn .ico{ flex:0 0 auto; display:inline-flex; }
+.basket-btn .ico svg{ width:44px; height:37px; }
+.bname{ min-width:0; }
+.bname b{ display:block; font-size:21px; line-height:1.1; }
+.bname small{ display:block; font-size:15px; color: var(--ink); font-weight:600; }
+.basket-items{ display:flex; flex-wrap:wrap; gap:8px; padding:10px 2px 2px; min-height:58px; align-items:flex-start; }
+.basket .card{ font-size:19px; min-height:46px; padding:2px 12px; }
+.empty{ color: var(--muted); font-size:15px; align-self:center; }
+
+/* Nút lớn */
+.actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.btn{
+  font: inherit; font-weight:800; font-size:19px; min-height:52px; padding:6px 18px;
+  border-radius:16px; border:3px solid transparent; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  box-shadow: 0 4px 0 var(--shadow); touch-action: manipulation;
+}
+.btn svg{ width:22px; height:22px; }
+.btn-check{ background: var(--sv-bg); color: var(--sv); border-color: var(--sv); }
+.btn-go{ background: var(--go); color: var(--go-ink); }
+.btn-soft{ background: var(--bg); color: var(--ink); border-color: var(--line); }
+.btn:disabled{ opacity:.45; cursor:not-allowed; box-shadow:none; }
+@media (max-width: 440px){ .actions .btn{ flex: 1 1 100%; } }
+
+/* Thông báo */
+.msg{ margin-top:12px; border-radius:14px; padding:10px 14px; border:2px solid; }
+.msg.info{ background: var(--sv-bg); border-color: var(--sv); }
+.msg.warn{ background: var(--warn-bg); border-color: var(--warn); }
+.msg.ok{ background: var(--ok-bg); border-color: var(--ok); }
+
+.result{ margin-top:14px; border-radius:20px; padding:14px; border:3px solid; }
+.result.good{ background: var(--ok-bg); border-color: var(--ok); }
+.result.bad{ background: var(--warn-bg); border-color: var(--warn); }
+.result h3{ margin:0 0 6px; font-size:23px; }
+.result ul{ margin:6px 0 4px; padding-left:22px; }
+.result li{ margin:6px 0; }
+.big-star{ display:inline-block; font-size:40px; line-height:1; animation: pop .7s ease; }
+@keyframes pop{ 0%{ transform: scale(.2) rotate(-40deg); } 70%{ transform: scale(1.25) rotate(8deg); } 100%{ transform: scale(1) rotate(0); } }
+
+/* Màn 2: bảng của bạn Ẩu */
+.board-wrap{ margin-top:10px; border:3px solid var(--line); border-radius:20px; padding:10px; background: var(--bg); }
+.board-title{ font-weight:800; font-size:19px; margin:0 0 8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.board-title .ico{ display:inline-flex; color: var(--accent); }
+.board-title svg{ width:24px; height:24px; }
+.board{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:10px; }
+.col{ border:3px solid var(--x); border-radius:18px; padding:8px; background: var(--x-bg); min-width:0; }
+.col h3{ margin:0 0 8px; color: var(--x); font-size:20px; }
+.col .list{ display:flex; flex-wrap:wrap; gap:8px; }
+.card.pick{ border-color: var(--bad); background: var(--bad-bg); outline: 3px dashed var(--bad); outline-offset: 3px; }
+.card.pick .mk{ color: var(--bad); }
+.card.found{ border-color: var(--ok); background: var(--ok-bg); }
+.card.found .mk{ color: var(--ok); }
+.card.missed{ border-color: var(--warn); background: var(--warn-bg); border-style: dashed; }
+.card.missed .mk{ color: var(--warn); }
+.card.wrongpick{ border-color: var(--bad); background: var(--bad-bg); }
+.card.wrongpick .mk{ color: var(--bad); }
+.counter{ font-weight:800; }
+
+/* Màn 3: câu */
+.sent{ border:3px solid var(--line); border-radius:18px; padding:10px 12px; margin:12px 0; background: var(--bg); }
+.sent .ask{ font-weight:700; margin-bottom:8px; }
+.tag{ color: var(--x); background: var(--x-bg); border:2px solid var(--x); border-radius:10px; padding:0 8px; white-space:nowrap; font-weight:800; }
+.tokens{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.tokens .card{ font-size:21px; }
+.tokens .card.sel{ animation: none; transform: translateY(-3px); }
+.dot{ font-size:26px; font-weight:800; }
+.sent .note{ margin-top:6px; font-size:16px; font-weight:700; }
+.sent .note.good{ color: var(--ok); } .sent .note.bad{ color: var(--bad); }
+
+/* Màn mở đầu và kết thúc */
+.legend{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:10px; margin:12px 0; }
+.leg{ border:3px solid var(--x); background: var(--x-bg); border-radius:18px; padding:10px; min-width:0; }
+.leg b{ display:block; color: var(--x); font-size:21px; }
+.leg .q{ display:block; font-weight:800; }
+.leg .vd{ display:block; font-size:16px; color: var(--muted); }
+.habit{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-weight:800; font-size:19px; margin:8px 0; }
+.habit span.h{ background: var(--sel); border:2px solid var(--sel-line); border-radius:12px; padding:2px 12px; }
+.end{ text-align:center; }
+.stars-row{ font-size:52px; letter-spacing:8px; line-height:1.2; margin:6px 0; }
+.stars-row .off{ filter: grayscale(1); opacity:.3; }
+.score{ font-size:22px; font-weight:800; margin:4px 0; }
+.sum{ width:100%; max-width:520px; margin:12px auto; border-collapse:collapse; font-size:17px; }
+.sum th, .sum td{ border:2px solid var(--line); padding:6px 8px; text-align:left; }
+.sum th{ background: var(--bg); }
+.parent{ margin:14px auto 0; max-width:620px; text-align:left; font-size:16px; background: var(--bg); border:2px dashed var(--line); border-radius:14px; padding:10px 14px; }
+.end .actions{ justify-content:center; }
+
+@media (max-width: 640px){
+  .baskets, .board, .legend{ grid-template-columns: 1fr; }
+  .avatar{ width:60px; height:60px; }
+  .lv-title h2{ font-size:24px; }
+  .brand{ font-size:22px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation: none !important; transition: none !important; }
+  .card.sel, button.card:hover:not(:disabled){ transform: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main id="app"></main>
+  <noscript><p>Trò chơi cần bật JavaScript để chơi.</p></noscript>
+</div>
+<script>
+{
+  /* ====== DỮ LIỆU ====== */
+  const NHOM = {
+    sv: { ten: 'Sự vật', thuong: 'sự vật', hoi: 'Ai? Con gì? Cái gì? Cây gì?' },
+    hd: { ten: 'Hoạt động', thuong: 'hoạt động', hoi: 'Làm gì?' },
+    dd: { ten: 'Đặc điểm', thuong: 'đặc điểm', hoi: 'Thế nào?' }
+  };
+  const THU_TU = ['sv', 'hd', 'dd'];
+  const HOI_SV = { 'người': 'Ai?', 'con vật': 'Con gì?', 'đồ vật': 'Cái gì?', 'cây cối': 'Cây gì?' };
+
+  /* Kho từ cho Màn 1 và Màn 2: mỗi từ chỉ thuộc đúng 1 nhóm */
+  const KHO_TU = [
+    { w: 'cô giáo', t: 'sv', g: 'người' },
+    { w: 'bác sĩ', t: 'sv', g: 'người' },
+    { w: 'học sinh', t: 'sv', g: 'người' },
+    { w: 'con mèo', t: 'sv', g: 'con vật' },
+    { w: 'con trâu', t: 'sv', g: 'con vật' },
+    { w: 'con cá', t: 'sv', g: 'con vật' },
+    { w: 'quyển vở', t: 'sv', g: 'đồ vật' },
+    { w: 'bút chì', t: 'sv', g: 'đồ vật' },
+    { w: 'cái bàn', t: 'sv', g: 'đồ vật' },
+    { w: 'cây bàng', t: 'sv', g: 'cây cối' },
+    { w: 'cây phượng', t: 'sv', g: 'cây cối' },
+    { w: 'cây xoài', t: 'sv', g: 'cây cối' },
+
+    { w: 'chạy', t: 'hd', g: 'việc làm' },
+    { w: 'nhảy', t: 'hd', g: 'việc làm' },
+    { w: 'hát', t: 'hd', g: 'việc làm' },
+    { w: 'múa', t: 'hd', g: 'việc làm' },
+    { w: 'viết', t: 'hd', g: 'việc làm' },
+    { w: 'đọc', t: 'hd', g: 'việc làm' },
+    { w: 'bơi', t: 'hd', g: 'việc làm' },
+    { w: 'ngủ', t: 'hd', g: 'việc làm' },
+    { w: 'vẽ', t: 'hd', g: 'việc làm' },
+    { w: 'uống', t: 'hd', g: 'việc làm' },
+    { w: 'tắm', t: 'hd', g: 'việc làm' },
+    { w: 'học', t: 'hd', g: 'việc làm' },
+
+    { w: 'đỏ', t: 'dd', g: 'màu sắc' },
+    { w: 'trắng', t: 'dd', g: 'màu sắc' },
+    { w: 'tím', t: 'dd', g: 'màu sắc' },
+    { w: 'tròn', t: 'dd', g: 'hình dáng' },
+    { w: 'vuông', t: 'dd', g: 'hình dáng' },
+    { w: 'cao', t: 'dd', g: 'hình dáng' },
+    { w: 'thấp', t: 'dd', g: 'hình dáng' },
+    { w: 'chăm chỉ', t: 'dd', g: 'tính tình' },
+    { w: 'hiền lành', t: 'dd', g: 'tính tình' },
+    { w: 'ngoan', t: 'dd', g: 'tính tình' },
+    { w: 'dũng cảm', t: 'dd', g: 'tính tình' },
+    { w: 'thật thà', t: 'dd', g: 'tính tình' }
+  ];
+
+  /* Kho câu cho Màn 3: [từ, nhóm ('' = không thuộc 3 nhóm), câu hỏi gợi ý] */
+  const KHO_CAU = [
+    { tk: [['Con mèo', 'sv', 'Con gì đang ngủ? – Con mèo'], ['trắng', 'dd', 'Con mèo màu gì? – Màu trắng'], ['đang', ''], ['ngủ', 'hd', 'Con mèo đang làm gì? – Đang ngủ']] },
+    { tk: [['Chú chim', 'sv'], ['nhỏ', 'dd', 'Chú chim thế nào? – Nhỏ'], ['hót', 'hd', 'Chú chim làm gì? – Hót'], ['trên', ''], ['cành cây', 'sv']] },
+    { tk: [['Bạn Nam', 'sv', 'Ai chạy rất nhanh? – Bạn Nam'], ['chạy', 'hd', 'Bạn Nam làm gì? – Chạy'], ['rất', ''], ['nhanh', 'dd', 'Bạn Nam chạy thế nào? – Rất nhanh']] },
+    { tk: [['Quả cam', 'sv', 'Quả gì rất ngọt? – Quả cam'], ['này', ''], ['rất', ''], ['ngọt', 'dd', 'Quả cam thế nào? – Rất ngọt']] },
+    { tk: [['Mẹ', 'sv'], ['nấu', 'hd', 'Mẹ làm gì? – Nấu cơm'], ['cơm', 'sv']] },
+    { tk: [['Bà nội', 'sv', 'Ai rất hiền? – Bà nội'], ['rất', ''], ['hiền', 'dd', 'Bà nội thế nào? – Rất hiền']] },
+    { tk: [['Cây bàng', 'sv', 'Cây gì rất cao? – Cây bàng'], ['rất', ''], ['cao', 'dd', 'Cây bàng thế nào? – Rất cao']] },
+    { tk: [['Đàn vịt', 'sv'], ['bơi', 'hd', 'Đàn vịt làm gì? – Bơi dưới ao'], ['dưới', ''], ['ao', 'sv']] },
+    { tk: [['Bé Na', 'sv'], ['tưới', 'hd', 'Bé Na làm gì? – Tưới cây'], ['cây', 'sv']] },
+    { tk: [['Bạn Lan', 'sv'], ['viết', 'hd', 'Bạn Lan làm gì? – Viết chữ'], ['chữ', 'sv'], ['rất', ''], ['đẹp', 'dd', 'Bạn Lan viết chữ thế nào? – Rất đẹp']] },
+    { tk: [['Chú bộ đội', 'sv', 'Ai rất dũng cảm? – Chú bộ đội'], ['rất', ''], ['dũng cảm', 'dd', 'Chú bộ đội thế nào? – Rất dũng cảm']] },
+    { tk: [['Ông', 'sv'], ['đọc', 'hd', 'Ông làm gì? – Đọc báo'], ['báo', 'sv']] }
+  ];
+
+  /* ====== HÌNH VẼ SVG ====== */
+  const OWL = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+    '<path d="M22 34 L26 12 L40 28 Z" fill="#8d5a3b"/><path d="M78 34 L74 12 L60 28 Z" fill="#8d5a3b"/>' +
+    '<ellipse cx="50" cy="58" rx="34" ry="36" fill="#a26a45"/>' +
+    '<ellipse cx="50" cy="68" rx="21" ry="23" fill="#f6dfb8"/>' +
+    '<path d="M36 66 q4 4 8 0 M48 74 q4 4 8 0 M38 82 q4 4 8 0 M56 64 q4 4 8 0" fill="none" stroke="#d9b98a" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<circle cx="36" cy="42" r="13" fill="#fff" stroke="#3d2a5c" stroke-width="3"/>' +
+    '<circle cx="64" cy="42" r="13" fill="#fff" stroke="#3d2a5c" stroke-width="3"/>' +
+    '<path d="M49 42 h2" stroke="#3d2a5c" stroke-width="3"/>' +
+    '<circle cx="38" cy="43" r="5.5" fill="#2b2340"/><circle cx="62" cy="43" r="5.5" fill="#2b2340"/>' +
+    '<circle cx="40" cy="41" r="1.8" fill="#fff"/><circle cx="64" cy="41" r="1.8" fill="#fff"/>' +
+    '<path d="M45 53 L55 53 L50 61 Z" fill="#f5a623"/>' +
+    '<path d="M16 60 q-8 14 6 24 M84 60 q8 14 -6 24" fill="none" stroke="#8d5a3b" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M38 93 v5 M43 93 v5 M57 93 v5 M62 93 v5" stroke="#f5a623" stroke-width="3.5" stroke-linecap="round"/>' +
+    '<path d="M26 20 L50 9 L74 20 L50 30 Z" fill="#3d2a5c"/><path d="M70 20 v12" stroke="#f5c400" stroke-width="2.5"/><circle cx="70" cy="33" r="3" fill="#f5c400"/>' +
+    '</svg>';
+
+  const AU = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+    '<ellipse cx="22" cy="50" rx="10" ry="20" fill="#9a5f36" transform="rotate(18 22 50)"/>' +
+    '<ellipse cx="78" cy="50" rx="10" ry="20" fill="#9a5f36" transform="rotate(-18 78 50)"/>' +
+    '<circle cx="50" cy="57" r="32" fill="#efbd85"/>' +
+    '<path d="M32 30 l3 -12 l6 10 l4 -13 l5 12 l5 -12 l3 13 l7 -9 l-1 12" fill="none" stroke="#6b3f20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<circle cx="38" cy="54" r="5" fill="#2b2340"/><circle cx="39.5" cy="52.5" r="1.6" fill="#fff"/>' +
+    '<path d="M57 54 a5 5 0 1 1 6 4 a3 3 0 1 1 -3 -3" fill="none" stroke="#2b2340" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<ellipse cx="50" cy="66" rx="6" ry="4.5" fill="#2b2340"/>' +
+    '<path d="M41 74 q9 8 18 0" fill="none" stroke="#2b2340" stroke-width="3" stroke-linecap="round"/>' +
+    '<circle cx="71" cy="70" r="5" fill="#3b5bdb"/><circle cx="77" cy="76" r="2.5" fill="#3b5bdb"/><circle cx="66" cy="78" r="2" fill="#3b5bdb"/>' +
+    '<path d="M8 86 l18 -18" stroke="#f5c400" stroke-width="6" stroke-linecap="round"/><path d="M26 68 l4 -4" stroke="#e86b6b" stroke-width="6" stroke-linecap="round"/>' +
+    '</svg>';
+
+  const BASKET = '<svg viewBox="0 0 48 40" aria-hidden="true">' +
+    '<path d="M11 17 Q24 -4 37 17" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>' +
+    '<path d="M4 17 H44 L39 37 H9 Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M7 24 H41 M8.5 31 H39.5 M17 17 L18 37 M24 17 V37 M31 17 L30 37" stroke="currentColor" stroke-width="2"/>' +
+    '</svg>';
+
+  const LOGO = '<svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">' +
+    '<rect x="2" y="6" width="16" height="12" rx="3" fill="#1e88d6"/><rect x="22" y="6" width="16" height="12" rx="3" fill="#f08a1c"/>' +
+    '<rect x="12" y="22" width="16" height="12" rx="3" fill="#a24fe0"/></svg>';
+
+  const IC_OK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 l4 4 l8 -9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const IC_BAD = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5 L15 15 M15 5 L5 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+  const IC_LUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15 L21 21" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  const IC_EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C5 6 19 6 22 12 C19 18 5 18 2 12 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>';
+  const IC_SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 L20 12 M13 5 L20 12 L13 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ====== TIỆN ÍCH ====== */
+  function h(tag, props, ...kids) {
+    const el = document.createElement(tag);
+    if (props) {
+      for (const k in props) {
+        const v = props[k];
+        if (v === null || v === undefined || v === false) continue;
+        if (k === 'class') el.className = v;
+        else if (k === 'html') el.innerHTML = v;
+        else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v === true ? '' : String(v));
+      }
+    }
+    for (const c of kids.flat(Infinity)) {
+      if (c === null || c === undefined || c === false) continue;
+      el.append(c.nodeType ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+  function tron(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function ngauNhien(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function lyDo(x) {
+    if (x.t === 'sv') return 'chỉ ' + x.g + ', trả lời câu hỏi “' + HOI_SV[x.g] + '”';
+    if (x.t === 'hd') return 'chỉ việc làm, cử động, trả lời câu hỏi “Làm gì?”';
+    return 'chỉ ' + x.g + ', trả lời câu hỏi “Thế nào?”';
+  }
+  function icon(svg, cls) { return h('span', { class: cls || 'mk', html: svg }); }
+
+  /* ====== TẠO VÁN CHƠI ====== */
+  function chonTu() {
+    const theoNhom = { sv: [], hd: [], dd: [] };
+    tron(KHO_TU.slice()).forEach(x => theoNhom[x.t].push(x));
+    const m1 = tron([].concat(theoNhom.sv.slice(0, 3), theoNhom.hd.slice(0, 3), theoNhom.dd.slice(0, 3)));
+    const m2 = { sv: theoNhom.sv.slice(3, 7), hd: theoNhom.hd.slice(3, 7), dd: theoNhom.dd.slice(3, 7) };
+    return { m1, m2 };
+  }
+
+  function taoBangAu(m2) {
+    const n = Math.random() < 0.5 ? 2 : 3;
+    const items = [];
+    let id = 0;
+    THU_TU.forEach(t => m2[t].forEach(x => items.push({ id: id++, w: x.w, t: x.t, g: x.g, col: x.t, sai: false, chon: false })));
+    const layMot = t => ngauNhien(items.filter(it => it.t === t && !it.sai));
+    if (n === 3) {
+      const xoay = Math.random() < 0.5 ? { sv: 'hd', hd: 'dd', dd: 'sv' } : { sv: 'dd', hd: 'sv', dd: 'hd' };
+      THU_TU.forEach(t => { const it = layMot(t); it.col = xoay[t]; it.sai = true; });
+    } else {
+      const hai = tron(THU_TU.slice());
+      const a = layMot(hai[0]); const b = layMot(hai[1]);
+      a.col = hai[1]; a.sai = true;
+      b.col = hai[0]; b.sai = true;
+    }
+    const cols = {};
+    THU_TU.forEach(t => { cols[t] = tron(items.filter(it => it.col === t)); });
+    return { items, cols, n, checked: false, submitted: false, msg: null };
+  }
+
+  function chonCau() {
+    const kho = tron(KHO_CAU.slice());
+    const thuTuHoi = tron(['hd', 'dd', 'sv']).concat(tron(['hd', 'dd', 'sv']));
+    const ds = [];
+    thuTuHoi.forEach(t => {
+      const i = kho.findIndex(c => c.tk.filter(k => k[1] === t).length === 1);
+      if (i < 0) return;
+      const c = kho.splice(i, 1)[0];
+      ds.push({ c, ask: t, pick: null });
+    });
+    return ds;
+  }
+
+  let S = null;
+  function vanMoi(manDau) {
+    const tu = chonTu();
+    S = {
+      screen: manDau,
+      stars: 0,
+      errors: 0,
+      kq: [null, null, null],
+      m1: { cards: tu.m1.map((x, i) => ({ id: i, w: x.w, t: x.t, g: x.g, place: null })), sel: null, checked: false, submitted: false, msg: null },
+      m2: taoBangAu(tu.m2),
+      m3: { qs: chonCau(), checked: false, submitted: false, msg: null }
+    };
+  }
+  function ghiKetQua(i, loi) {
+    const sao = loi === 0;
+    S.kq[i] = { sao, loi };
+    if (sao) S.stars++;
+    S.errors += loi;
+  }
+
+  /* ====== KHUNG CHUNG ====== */
+  const app = document.getElementById('app');
+
+  function render() {
+    let man;
+    if (S.screen === 'm1') man = manHinh1();
+    else if (S.screen === 'm2') man = manHinh2();
+    else if (S.screen === 'm3') man = manHinh3();
+    else if (S.screen === 'end') man = manHinhCuoi();
+    else man = manHinhDau();
+    app.replaceChildren(thanhTren(), man);
+  }
+  function diToi(man) {
+    S.screen = man;
+    render();
+    window.scrollTo(0, 0);
+    const h2 = app.querySelector('h2');
+    if (h2) { h2.setAttribute('tabindex', '-1'); h2.focus({ preventScroll: true }); }
+  }
+
+  function thanhTren() {
+    const soMan = { m1: 1, m2: 2, m3: 3 }[S.screen];
+    return h('header', { class: 'topbar' },
+      h('div', { class: 'brand' }, h('span', { html: LOGO, style: 'display:inline-flex' }),
+        h('span', null, h('span', { class: 'c1' }, 'Từ '), h('span', { class: 'c2' }, 'chỉ '), h('span', { class: 'c3' }, 'gì?'))),
+      h('div', { class: 'stats' },
+        soMan ? h('span', { class: 'pill' }, 'Màn ' + soMan + ' / 3') : null,
+        h('span', { class: 'pill', 'aria-label': 'Số sao: ' + S.stars }, '⭐ ' + S.stars),
+        h('span', { class: 'pill' }, 'Lỗi do ẩu: ' + S.errors)
+      )
+    );
+  }
+
+  function tieuDe(nhan, ten) {
+    return h('div', { class: 'lv-title' }, h('span', { class: 'lv-badge' }, nhan), h('h2', null, ten));
+  }
+  function loiNoi(svg, ai, noiDung) {
+    return h('div', { class: 'say' }, h('div', { class: 'avatar', html: svg }),
+      h('div', { class: 'bubble' }, h('span', { class: 'who' }, ai), noiDung));
+  }
+  function cacBuoc(st, xong) {
+    let now = 2;
+    if (st.submitted) now = 5; else if (st.checked) now = 4; else if (xong) now = 3;
+    const ten = ['Đọc đề', 'Làm', 'Kiểm tra lại', 'Nộp bài'];
+    return h('ol', { class: 'steps', 'aria-label': 'Các bước làm bài' }, ten.map((t, i) => {
+      const n = i + 1;
+      const cls = n < now ? 'step done' : (n === now ? 'step now' : 'step');
+      return h('li', { class: cls, 'aria-current': n === now ? 'step' : null }, n < now ? icon(IC_OK, 'mk') : null, n + '. ' + t);
+    }));
+  }
+  function thongBao(msg) {
+    return h('div', { 'aria-live': 'polite', role: 'status' },
+      msg ? h('div', { class: 'msg ' + msg.k }, msg.t) : null);
+  }
+  function thanhNut(st, duocKiemTra, onKiemTra, onNop) {
+    if (st.submitted) return null;
+    return h('div', { class: 'actions' },
+      h('button', { type: 'button', class: 'btn btn-check', disabled: (!duocKiemTra || st.checked) ? true : null, onclick: onKiemTra },
+        icon(IC_EYE, 'ico'), 'Con kiểm tra lại rồi'),
+      h('button', { type: 'button', class: 'btn btn-go', disabled: st.checked ? null : true, onclick: onNop },
+        icon(IC_SEND, 'ico'), 'Nộp bài')
+    );
+  }
+  function hopKetQua(dung, dong, giaiThich, nhanNut, onTiep) {
+    return h('div', { class: 'result ' + (dung ? 'good' : 'bad'), role: 'status' },
+      dung ? h('div', { class: 'big-star', 'aria-hidden': 'true' }, '⭐') : null,
+      h('h3', null, dong),
+      giaiThich.length ? h('ul', null, giaiThich.map(g => h('li', null, g))) : null,
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn btn-go', onclick: onTiep }, nhanNut, icon(IC_SEND, 'ico')))
+    );
+  }
+
+  /* ====== MÀN MỞ ĐẦU ====== */
+  function manHinhDau() {
+    return h('section', { class: 'panel' },
+      tieuDe('Bắt đầu', 'Trò chơi: Từ chỉ gì?'),
+      loiNoi(OWL, 'Cô Cú Thông Thái',
+        'Chào con! Hôm nay mình chơi 3 màn về từ ngữ. Đúng hết một màn thì con được 1 ngôi sao ⭐. Không cần làm nhanh, chỉ cần làm cẩn thận nhé!'),
+      h('div', { class: 'legend' },
+        h('div', { class: 'leg sv' }, h('b', null, 'Từ chỉ sự vật'), h('span', { class: 'q' }, 'Ai? Con gì? Cái gì? Cây gì?'), h('span', { class: 'vd' }, 'Ví dụ: mẹ, con gà, cái ghế, cây chuối')),
+        h('div', { class: 'leg hd' }, h('b', null, 'Từ chỉ hoạt động'), h('span', { class: 'q' }, 'Làm gì?'), h('span', { class: 'vd' }, 'Ví dụ: đi, ăn, nói, quét')),
+        h('div', { class: 'leg dd' }, h('b', null, 'Từ chỉ đặc điểm'), h('span', { class: 'q' }, 'Thế nào?'), h('span', { class: 'vd' }, 'Ví dụ: xanh (màu sắc), béo (hình dáng), tốt bụng (tính tình)'))
+      ),
+      h('div', { class: 'habit' }, 'Nhớ 3 bước:', h('span', { class: 'h' }, 'Đọc đề'), h('span', { class: 'h' }, 'Làm'), h('span', { class: 'h' }, 'Kiểm tra lại')),
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn btn-go', onclick: () => diToi('m1') }, 'Bắt đầu chơi', icon(IC_SEND, 'ico')))
+    );
+  }
+
+  /* ====== MÀN 1: XẾP TỪ VÀO GIỎ ====== */
+  function chonThe(id) {
+    const st = S.m1; if (st.submitted) return;
+    st.sel = st.sel === id ? null : id;
+    st.msg = null;
+    render();
+  }
+  function boVaoGio(t) {
+    const st = S.m1; if (st.submitted) return;
+    if (st.sel === null) {
+      st.msg = { k: 'warn', t: 'Con bấm chọn một thẻ từ trong khay trước, rồi mới bấm vào giỏ nhé.' };
+      render(); return;
+    }
+    const c = st.cards.find(x => x.id === st.sel);
+    c.place = t; st.sel = null; st.checked = false;
+    st.msg = st.cards.every(x => x.place)
+      ? { k: 'info', t: 'Con xếp xong hết rồi! Bây giờ đọc lại từng thẻ trong mỗi giỏ và tự hỏi: “Ai? Con gì? Cái gì?” – “Làm gì?” – “Thế nào?”. Xong thì bấm “Con kiểm tra lại rồi”.' }
+      : null;
+    render();
+  }
+  function layRa(id) {
+    const st = S.m1; if (st.submitted) return;
+    const c = st.cards.find(x => x.id === id);
+    c.place = null; st.sel = id; st.checked = false;
+    st.msg = { k: 'info', t: 'Con đã lấy thẻ “' + c.w + '” ra. Bấm vào giỏ đúng để xếp lại.' };
+    render();
+  }
+  function kiemTra1() {
+    const st = S.m1;
+    if (!st.cards.every(x => x.place)) return;
+    st.checked = true;
+    st.msg = { k: 'ok', t: 'Giỏi lắm, con đã kiểm tra lại! Nếu chắc chắn rồi thì bấm “Nộp bài”. Nếu muốn đổi, bấm vào thẻ trong giỏ để lấy ra.' };
+    render();
+  }
+  function nop1() {
+    const st = S.m1; if (!st.checked || st.submitted) return;
+    st.submitted = true; st.sel = null; st.msg = null;
+    ghiKetQua(0, st.cards.filter(c => c.place !== c.t).length);
+    render();
+  }
+  function theTrongGio(c, st) {
+    if (!st.submitted) {
+      return h('button', { type: 'button', class: 'card', onclick: () => layRa(c.id), 'aria-label': c.w + ' – bấm để lấy ra' }, c.w);
+    }
+    const dung = c.place === c.t;
+    return h('span', { class: 'card ' + (dung ? 'ok' : 'bad') },
+      icon(dung ? IC_OK : IC_BAD), c.w,
+      dung ? null : h('span', { class: 'to' }, '→ giỏ ' + NHOM[c.t].ten));
+  }
+  function manHinh1() {
+    const st = S.m1;
+    const xong = st.cards.every(c => c.place);
+    const khay = h('div', { class: 'tray', role: 'group', 'aria-label': 'Khay thẻ từ' });
+    const conLai = st.cards.filter(c => !c.place);
+    if (conLai.length) {
+      conLai.forEach(c => khay.append(h('button', {
+        type: 'button', class: 'card' + (st.sel === c.id ? ' sel' : ''),
+        'aria-pressed': st.sel === c.id ? 'true' : 'false', onclick: () => chonThe(c.id)
+      }, c.w)));
+    } else {
+      khay.append(h('p', { class: 'tray-empty' }, st.submitted ? 'Con đã nộp bài. Xem kết quả bên dưới nhé.' : 'Hết thẻ rồi! Con hãy đọc lại các giỏ một lần nữa.'));
+    }
+    const gio = h('div', { class: 'baskets' }, THU_TU.map(t => {
+      const trong = st.cards.filter(c => c.place === t);
+      return h('div', { class: 'basket ' + t },
+        h('button', { type: 'button', class: 'basket-btn', disabled: st.submitted ? true : null, onclick: () => boVaoGio(t) },
+          h('span', { class: 'ico', html: BASKET }),
+          h('span', { class: 'bname' }, h('b', null, NHOM[t].ten), h('small', null, NHOM[t].hoi))),
+        h('div', { class: 'basket-items' }, trong.length ? trong.map(c => theTrongGio(c, st)) : h('span', { class: 'empty' }, '(chưa có thẻ)'))
+      );
+    }));
+
+    const panel = h('section', { class: 'panel' },
+      tieuDe('Màn 1', 'Xếp từ vào giỏ'),
+      loiNoi(OWL, 'Cô Cú Thông Thái', 'Con bấm vào một thẻ từ, rồi bấm vào giỏ đúng nhóm. Muốn đổi thì bấm vào thẻ trong giỏ để lấy ra.'),
+      cacBuoc(st, xong),
+      h('div', { class: 'tray-box' }, h('div', { class: 'tray-title' }, 'Khay thẻ từ (' + conLai.length + ' thẻ)'), khay),
+      gio,
+      thanhNut(st, xong, kiemTra1, nop1),
+      thongBao(st.msg)
+    );
+    if (st.submitted) {
+      const sai = st.cards.filter(c => c.place !== c.t);
+      panel.append(hopKetQua(sai.length === 0,
+        sai.length === 0 ? 'Đúng hết cả ' + st.cards.length + ' thẻ! Con được 1 ngôi sao ⭐' : 'Con xếp sai ' + sai.length + ' thẻ. Màn này chưa có sao. Mình cùng xem vì sao nhé:',
+        sai.map(c => '“' + c.w + '” là từ chỉ ' + NHOM[c.t].thuong + ' – ' + lyDo(c) + '. Con đã bỏ vào giỏ ' + NHOM[c.place].ten + '.'),
+        'Sang màn 2: Thám tử', () => diToi('m2')));
+    }
+    return panel;
+  }
+
+  /* ====== MÀN 2: THÁM TỬ TÌM LỖI SAI ====== */
+  function chonO(id) {
+    const st = S.m2; if (st.submitted) return;
+    const it = st.items.find(x => x.id === id);
+    it.chon = !it.chon; st.checked = false; st.msg = null;
+    render();
+  }
+  function kiemTra2() {
+    const st = S.m2;
+    const k = st.items.filter(x => x.chon).length;
+    if (k !== st.n) {
+      st.msg = { k: 'warn', t: 'Con đã khoanh ' + k + ' từ, nhưng bạn Ẩu xếp sai đúng ' + st.n + ' từ. Con đọc lại từng cột và tự hỏi: “Ai? Con gì? Cái gì?” – “Làm gì?” – “Thế nào?” nhé.' };
+      render(); return;
+    }
+    st.checked = true;
+    st.msg = { k: 'ok', t: 'Thám tử cẩn thận quá! Nếu chắc chắn rồi thì bấm “Nộp bài”.' };
+    render();
+  }
+  function nop2() {
+    const st = S.m2; if (!st.checked || st.submitted) return;
+    st.submitted = true; st.msg = null;
+    const loi = st.items.filter(x => x.sai !== x.chon).length;
+    ghiKetQua(1, loi);
+    render();
+  }
+  function oBang(it, st) {
+    if (!st.submitted) {
+      return h('button', { type: 'button', class: 'card' + (it.chon ? ' pick' : ''), 'aria-pressed': it.chon ? 'true' : 'false', onclick: () => chonO(it.id) },
+        it.chon ? icon(IC_LUP) : null, it.w);
+    }
+    if (it.sai && it.chon) return h('span', { class: 'card found' }, icon(IC_OK), it.w);
+    if (it.sai && !it.chon) return h('span', { class: 'card missed' }, icon(IC_LUP), it.w);
+    if (!it.sai && it.chon) return h('span', { class: 'card wrongpick' }, icon(IC_BAD), it.w);
+    return h('span', { class: 'card' }, it.w);
+  }
+  function manHinh2() {
+    const st = S.m2;
+    const k = st.items.filter(x => x.chon).length;
+    const bang = h('div', { class: 'board' }, THU_TU.map(t =>
+      h('div', { class: 'col ' + t }, h('h3', null, 'Từ chỉ ' + NHOM[t].thuong), h('div', { class: 'list' }, st.cols[t].map(it => oBang(it, st))))
+    ));
+    const panel = h('section', { class: 'panel' },
+      tieuDe('Màn 2', 'Thám tử tìm lỗi sai'),
+      loiNoi(AU, 'Bạn Ẩu', 'Mình xếp xong trong một nốt nhạc! Nhanh lắm, chắc là đúng hết rồi… nhưng mình quên kiểm tra lại.'),
+      loiNoi(OWL, 'Cô Cú Thông Thái', 'Bạn Ẩu đã xếp sai ' + st.n + ' từ. Thám tử ơi, con hãy bấm vào những từ bị xếp nhầm cột. Bấm lần nữa để bỏ chọn.'),
+      cacBuoc(st, k > 0),
+      h('div', { class: 'board-wrap' },
+        h('p', { class: 'board-title' }, icon(IC_LUP, 'ico'), 'Bảng phân loại của bạn Ẩu',
+          st.submitted ? null : h('span', { class: 'pill counter' }, 'Con đã khoanh: ' + k + ' / ' + st.n)),
+        bang),
+      thanhNut(st, k > 0, kiemTra2, nop2),
+      thongBao(st.msg)
+    );
+    if (st.submitted) {
+      const giai = [];
+      st.items.forEach(it => {
+        const ld = '“' + it.w + '” là từ chỉ ' + NHOM[it.t].thuong + ' – ' + lyDo(it) + '.';
+        if (it.sai && it.chon) giai.push('Con tìm ra rồi: bạn Ẩu xếp “' + it.w + '” vào cột ' + NHOM[it.col].ten + ' là sai. ' + ld);
+        else if (it.sai && !it.chon) giai.push('Con bỏ sót: bạn Ẩu xếp “' + it.w + '” vào cột ' + NHOM[it.col].ten + ' là sai. ' + ld);
+        else if (!it.sai && it.chon) giai.push('Từ “' + it.w + '” bạn Ẩu xếp đúng rồi: ' + ld);
+      });
+      const loi = S.kq[1].loi;
+      panel.append(hopKetQua(loi === 0,
+        loi === 0 ? 'Thám tử tài ba! Con tìm đúng cả ' + st.n + ' lỗi của bạn Ẩu. Con được 1 ngôi sao ⭐' : 'Con còn ' + loi + ' chỗ chưa đúng. Màn này chưa có sao. Cùng xem lại nhé:',
+        giai, 'Sang màn 3: Tìm từ trong câu', () => diToi('m3')));
+    }
+    return panel;
+  }
+
+  /* ====== MÀN 3: TÌM TỪ TRONG CÂU ====== */
+  function chonTu3(qi, ti) {
+    const st = S.m3; if (st.submitted) return;
+    const q = st.qs[qi];
+    q.pick = q.pick === ti ? null : ti;
+    st.checked = false; st.msg = null;
+    render();
+  }
+  function kiemTra3() {
+    const st = S.m3;
+    if (!st.qs.every(q => q.pick !== null)) return;
+    st.checked = true;
+    st.msg = { k: 'ok', t: 'Con đã đọc lại từng câu rồi! Nếu chắc chắn thì bấm “Nộp bài”.' };
+    render();
+  }
+  function nop3() {
+    const st = S.m3; if (!st.checked || st.submitted) return;
+    st.submitted = true; st.msg = null;
+    ghiKetQua(2, st.qs.filter(q => q.c.tk[q.pick][1] !== q.ask).length);
+    render();
+  }
+  function manHinh3() {
+    const st = S.m3;
+    const xong = st.qs.every(q => q.pick !== null);
+    const ds = st.qs.map((q, qi) => {
+      const iDung = q.c.tk.findIndex(k => k[1] === q.ask);
+      const tokens = h('div', { class: 'tokens', role: 'group', 'aria-label': 'Câu ' + (qi + 1) },
+        q.c.tk.map((k, ti) => {
+          const laCuoi = ti === q.c.tk.length - 1;
+          let nut;
+          if (!st.submitted) {
+            nut = h('button', { type: 'button', class: 'card' + (q.pick === ti ? ' sel' : ''), 'aria-pressed': q.pick === ti ? 'true' : 'false', onclick: () => chonTu3(qi, ti) }, k[0]);
+          } else {
+            let cls = 'card';
+            let mk = null;
+            if (ti === iDung) { cls += ' ok'; mk = icon(IC_OK); }
+            else if (ti === q.pick) { cls += ' bad'; mk = icon(IC_BAD); }
+            nut = h('span', { class: cls }, mk, k[0]);
+          }
+          return laCuoi ? [nut, h('span', { class: 'dot', 'aria-hidden': 'true' }, '.')] : nut;
+        }));
+      let note = null;
+      if (st.submitted) {
+        const dung = q.pick === iDung;
+        note = h('div', { class: 'note ' + (dung ? 'good' : 'bad') }, dung ? 'Đúng rồi! (' + q.c.tk[iDung][2] + ')' : 'Chưa đúng. Đáp án: “' + q.c.tk[iDung][0] + '”.');
+      }
+      return h('div', { class: 'sent' },
+        h('div', { class: 'ask' }, 'Câu ' + (qi + 1) + '. Bấm vào từ chỉ ', h('span', { class: 'tag ' + q.ask }, NHOM[q.ask].thuong.toUpperCase()), ':'),
+        tokens, note);
+    });
+    const soDaChon = st.qs.filter(q => q.pick !== null).length;
+    const panel = h('section', { class: 'panel' },
+      tieuDe('Màn 3', 'Tìm từ trong câu'),
+      loiNoi(OWL, 'Cô Cú Thông Thái', 'Con đọc kỹ yêu cầu của từng câu (tìm sự vật, hoạt động hay đặc điểm?), rồi bấm vào đúng một từ. Mỗi câu chỉ có một đáp án.'),
+      cacBuoc(st, xong),
+      st.submitted ? null : h('p', null, h('span', { class: 'pill counter' }, 'Đã làm: ' + soDaChon + ' / ' + st.qs.length + ' câu')),
+      ds,
+      thanhNut(st, xong, kiemTra3, nop3),
+      thongBao(st.msg)
+    );
+    if (st.submitted) {
+      const giai = [];
+      st.qs.forEach((q, qi) => {
+        const iDung = q.c.tk.findIndex(k => k[1] === q.ask);
+        if (q.pick === iDung) return;
+        const dung = q.c.tk[iDung];
+        const chon = q.c.tk[q.pick];
+        giai.push('Câu ' + (qi + 1) + ': từ chỉ ' + NHOM[q.ask].thuong + ' là “' + dung[0] + '” (' + dung[2] + '). Con chọn “' + chon[0] + '” – ' +
+          (chon[1] ? 'đó là từ chỉ ' + NHOM[chon[1]].thuong + '.' : 'từ này không chỉ sự vật, hoạt động hay đặc điểm.'));
+      });
+      const loi = S.kq[2].loi;
+      panel.append(hopKetQua(loi === 0,
+        loi === 0 ? 'Đúng cả ' + st.qs.length + ' câu! Con được 1 ngôi sao ⭐' : 'Con làm sai ' + loi + ' câu. Màn này chưa có sao. Cùng xem lại nhé:',
+        giai, 'Xem kết quả cả trò chơi', () => diToi('end')));
+    }
+    return panel;
+  }
+
+  /* ====== MÀN KẾT THÚC ====== */
+  function manHinhCuoi() {
+    const tenMan = ['Màn 1: Xếp từ vào giỏ', 'Màn 2: Thám tử tìm lỗi sai', 'Màn 3: Tìm từ trong câu'];
+    let loiKhen;
+    if (S.errors === 0) loiKhen = 'Tuyệt vời! Con làm đúng hết nhờ đọc kỹ và kiểm tra lại trước khi nộp.';
+    else if (S.errors <= 3) loiKhen = 'Khá lắm! Con chỉ còn ' + S.errors + ' lỗi nhỏ. Lần sau nhớ đọc lại từng thẻ trước khi nộp nhé.';
+    else loiKhen = 'Con cố lên! Nhớ 3 bước: Đọc đề – Làm – Kiểm tra lại. Làm chậm mà chắc là giỏi nhất.';
+    return h('section', { class: 'panel end' },
+      tieuDe('Kết thúc', 'Kết quả của con'),
+      h('div', { class: 'stars-row', 'aria-label': 'Con được ' + S.stars + ' trên 3 ngôi sao' },
+        [0, 1, 2].map(i => h('span', { class: S.kq[i] && S.kq[i].sao ? 'on' : 'off', 'aria-hidden': 'true' }, '⭐'))),
+      h('p', { class: 'score' }, 'Con được ' + S.stars + ' / 3 ngôi sao'),
+      h('p', { class: 'score' }, 'Số lỗi do ẩu: ' + S.errors),
+      h('table', { class: 'sum' },
+        h('thead', null, h('tr', null, h('th', null, 'Màn chơi'), h('th', null, 'Sao'), h('th', null, 'Số lỗi'))),
+        h('tbody', null, tenMan.map((t, i) => h('tr', null, h('td', null, t),
+          h('td', null, S.kq[i] && S.kq[i].sao ? '⭐' : 'Chưa có'),
+          h('td', null, S.kq[i] ? String(S.kq[i].loi) : '–'))))),
+      loiNoi(OWL, 'Cô Cú Thông Thái', loiKhen),
+      h('div', { class: 'parent' }, h('b', null, 'Gợi ý cho phụ huynh: '),
+        'ghi lại số lỗi do ẩu hôm nay để so sánh lần sau. Hỏi bé: “Từ chỉ hoạt động trả lời câu hỏi gì?” và nhờ bé tìm thêm 2 từ chỉ đặc điểm trong nhà (ví dụ màu của cái gối, hình dáng của cái đĩa).'),
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn btn-go', onclick: () => { vanMoi('m1'); diToi('m1'); } }, 'Chơi lại (từ mới, xáo trộn)'))
+    );
+  }
+
+  vanMoi('start');
+  render();
+}
+</script>
+</body>
+</html>
