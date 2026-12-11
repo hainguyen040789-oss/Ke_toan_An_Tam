@@ -1,4 +1,4 @@
-<title>Đặt tính phạm vi 100</title>
+<title>Hộp trò chơi Heo Mập</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
@@ -77,6 +77,16 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td{padding:6px 4px;border-bottom:1px solid var(--line)}
 td:last-child{text-align:right;font-weight:800;white-space:nowrap}
 .note{font-size:.95rem;color:var(--ink-soft);margin:0}
+.secthead{font-family:var(--f-display);font-weight:800;font-size:1.3rem;margin:4px 0 -4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--key);font-size:1.4rem;padding:14px 8px;border-radius:14px}
+.opt:active,.tile:active{background:var(--key-press)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;align-items:center}
+.tile{background:var(--key);font-size:1.35rem;padding:8px 14px;border-radius:12px}
+.line{border-bottom:3px dashed var(--line);padding-bottom:10px}
+.line .tile{background:var(--sel)}
+.sent{font-family:var(--f-display);font-size:1.6rem;font-weight:800;text-align:center;margin:0;line-height:1.4;text-wrap:balance}
+.big:disabled{opacity:.45;cursor:default}
 @media (max-width:360px){.col,.colhead{grid-template-columns:repeat(3,54px)}.cell{width:48px}}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(.92)}70%{transform:scale(1.04)}100%{transform:scale(1)}}}
 </style>
@@ -156,9 +166,75 @@ function genThamTu(){
   return {...q,shown:q.ans+10,right:false,why:'Gấu Bông mượn 10 ở hàng đơn vị nhưng quên trả 1 ở hàng chục.'};
 }
 
+// ---------- Tiếng Việt ----------
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const N_XEP=5, N_TULOAI=10, N_DAU=8, N_CT=10;
+// Xếp từ thành câu: w là thứ tự đúng; alt là cách xếp khác cũng đúng
+const CAU=[
+  {w:['Mẹ','đi','chợ','mua','rau','.']},
+  {w:['Bé','quét','nhà','giúp','mẹ','.'],alt:[['Bé','giúp','mẹ','quét','nhà','.']]},
+  {w:['Chú','mèo','đang','ngủ','trưa','.']},
+  {w:['Em','là','học sinh','lớp','Hai','.']},
+  {w:['Bông','hoa','hồng','rất','đẹp','.']},
+  {w:['Bạn','Lan','đọc','truyện','tranh','.']},
+  {w:['Ông','tưới','cây','trong','vườn','.']},
+  {w:['Đàn','gà','con','chạy','theo','mẹ','.'],alt:[['Đàn','gà','mẹ','chạy','theo','con','.']]},
+  {w:['Trời','mùa','đông','rất','lạnh','.']},
+  {w:['Cô','giáo','khen','cả','lớp','.']},
+];
+const joinCau=w=>w.join(' ').replace(' .','.');
+function genXep(){
+  return shuffle(CAU).slice(0,N_XEP).map(c=>{
+    let t; do{ t=shuffle(c.w.map((_,i)=>i)); }while(t.every((v,i)=>v===i));
+    return {...c,tiles:t,log:joinCau(c.w)};
+  });
+}
+const LOAI=['Sự vật','Hoạt động','Đặc điểm'];
+const TU=[
+  ...['quyển vở','con mèo','cây bàng','bông hoa','bác sĩ','chiếc xe đạp','cặp sách','cái bàn'].map(w=>[w,0]),
+  ...['chạy','nhảy dây','đọc sách','viết bài','quét nhà','hát','bơi','tưới cây'].map(w=>[w,1]),
+  ...['đỏ tươi','cao lớn','xinh xắn','chăm chỉ','ngoan ngoãn','nhanh nhẹn','mềm mại','tròn xoe'].map(w=>[w,2]),
+];
+const GIAI_LOAI=['Từ chỉ sự vật: người, con vật, đồ vật, cây cối…','Từ chỉ hoạt động: việc mình làm, như chạy, đọc, quét…','Từ chỉ đặc điểm: màu sắc, hình dáng, tính nết…'];
+function genTuLoai(){
+  return shuffle(TU).slice(0,N_TULOAI).map(([w,t])=>({
+    html:`<p class="hint">Từ này là từ chỉ gì?</p><p class="sent pop">${w}</p>`,
+    opts:LOAI, ans:t, after:`<p class="sent">${w} → ${LOAI[t]}</p>`, explain:GIAI_LOAI[t], log:`${w}: ${LOAI[t].toLowerCase()}`, three:true}));
+}
+const DAU=['.',',','?','!'], TEN_DAU=['Dấu chấm .','Dấu phẩy ,','Dấu chấm hỏi ?','Dấu chấm than !'];
+const GIAI_DAU={'.':'Câu kể một việc thì cuối câu dùng dấu chấm.',',':'Kể nhiều thứ liền nhau thì ngăn cách bằng dấu phẩy.','?':'Câu hỏi thì cuối câu dùng dấu chấm hỏi.','!':'Câu khen, câu reo vui (Ôi, Chà…) thì dùng dấu chấm than.'};
+const CAU_DAU=[
+  ['Bạn tên là gì','?'],['Nhà bạn ở đâu','?'],['Bạn có thích ăn kem không','?'],['Mẹ ơi, mấy giờ rồi ạ','?'],
+  ['Ôi, bông hoa đẹp quá','!'],['Chà, chiếc bánh ngon quá','!'],['Ôi, con mèo dễ thương quá','!'],
+  ['Em đi học lúc bảy giờ sáng','.'],['Hôm nay trời nắng đẹp','.'],['Bé giúp mẹ nhặt rau','.'],
+  ['Trong vườn có hoa hồng___ hoa cúc và hoa mai.',','],['Bé biết quét nhà___ rửa bát và tưới cây.',','],
+];
+function genDauCau(){
+  return shuffle(CAU_DAU).slice(0,N_DAU).map(([s,d])=>{
+    const blank='<span class="box empty">?</span>';
+    const q=s.includes('___')?s.replace('___',blank):s+' '+blank;
+    const done=s.includes('___')?s.replace('___',d):s+d;
+    return {html:`<p class="hint">Điền dấu câu nào vào ô trống?</p><p class="sent pop">${q}</p>`, opts:TEN_DAU, ans:DAU.indexOf(d), after:`<p class="sent">${done}</p>`, explain:GIAI_DAU[d], log:done};
+  });
+}
+// Chính tả: opts[0] là chữ đúng. Tập trung s/x, ch/tr, r/d/gi, ai/ay, an/ang (giọng miền Nam dễ nhầm)
+const CT2=[
+  ['hoa …',['sen','xen']],['… sẽ',['sạch','xạch']],['dòng …',['sông','xông']],['… đạp',['xe','se']],['màu …',['xanh','sanh']],
+  ['quả …',['chuối','truối']],['cây …',['tre','che']],['… chơi',['trò','chò']],['con …',['trâu','châu']],
+  ['cơn …',['gió','dó']],['… đình',['gia','da']],['con …',['rùa','dùa']],['quả …',['dừa','rừa']],['cái …',['rổ','dổ']],
+  ['máy …',['bay','bai']],['con …',['nai','nay']],['buổi …',['sáng','sán']],['cái …',['bàn','bàng']],
+];
+function genChinhTa2(){
+  return shuffle(CT2).slice(0,N_CT).map(([ctx,o])=>{
+    const sh=shuffle(o), full=ctx.replace('…',o[0]);
+    return {html:`<p class="hint">Chữ nào viết đúng?</p><p class="sent pop">${ctx.replace('…','<span class="box empty">?</span>')}</p>`, opts:sh, ans:sh.indexOf(o[0]), after:`<p class="sent">${full}</p>`, explain:`Nhớ cách viết: “${full}”.`, log:full};
+  });
+}
+const TV_MC=['tuloai','daucau','chinhta'];
+
 // ---------- Trạng thái ----------
 let S;
-const fresh=()=>({screen:'menu',mode:null,list:[],i:0,step:'',cells:['',''],sel:1,carry:false,input:'',msg:'',msgCls:'',stars:0,tuSua:0,sai:0,tries:0,log:[]});
+const fresh=()=>({screen:'menu',mode:null,list:[],i:0,step:'',picked:[],cells:['',''],sel:1,carry:false,input:'',msg:'',msgCls:'',stars:0,tuSua:0,sai:0,tries:0,log:[]});
 function start(d){ S=(d&&d.S)||fresh(); render(); }
 window.claude?.hot?.snapshot?.(()=>({S}));
 const cur=()=>S.list[S.i];
@@ -167,8 +243,9 @@ function say(t,c){ S.msg=t; S.msgCls=c||''; }
 function beginMode(m){
   S=fresh(); S.mode=m; S.screen='play';
   const n={dat:N_DAT,nham:N_NHAM,thamtu:N_THAMTU}[m], g={dat:genDat,nham:genNham,thamtu:genThamTu}[m];
-  S.list=Array.from({length:n},g);
-  S.step = m==='thamtu'?'chon':'lam';
+  if(g) S.list=Array.from({length:n},g);
+  else S.list={xepcau:genXep,tuloai:genTuLoai,daucau:genDauCau,chinhta:genChinhTa2}[m]();
+  S.step = (m==='thamtu'||TV_MC.includes(m))?'chon':'lam';
   render();
 }
 
@@ -215,17 +292,31 @@ function choose(saysRight){
   say(q.right?'Con tính lại xem, Gấu Bông làm đúng đấy!':'Con xem lại từng hàng nhé, có chỗ chưa đúng đâu 🔍','bad'); render();
 }
 
+function chooseOpt(i){
+  const q=cur();
+  if(i===q.ans) return finish(S.tries===0,true);
+  S.tries++;
+  if(S.tries>=2) return finish(false,false);
+  say('Chưa đúng. Con đọc lại thật chậm rồi chọn lại nhé 🔍','bad'); render();
+}
+function submitXep(){
+  const q=cur(), got=S.picked.map(i=>q.w[i]).join('|');
+  if([q.w,...(q.alt||[])].some(a=>a.join('|')===got)) return finish(S.tries===0,true);
+  S.tries++;
+  if(S.tries>=2) return finish(false,false);
+  say('Câu chưa đúng. Con đọc to lại xem câu có nghĩa chưa nhé 🔍','bad'); render();
+}
 function finish(clean,ok){
   const q=cur(); let kq;
   if(ok&&clean){ S.stars++; kq='⭐'; say('Đúng rồi! Con được 1 ⭐','good'); }
   else if(ok){ S.tuSua++; kq='🔍'; say('Giỏi! Con xem lại và sửa được rồi.','good'); }
   else { S.sai++; kq='✗'; say('Chưa đúng. Con xem cách làm đúng ở trên nhé.','bad'); }
-  S.log.push({p:`${q.a} ${q.op} ${q.b} = ${q.ans}`,kq}); S.step='xong'; render();
+  S.log.push({p:q.log||`${q.a} ${q.op} ${q.b} = ${q.ans}`,kq}); S.step='xong'; render();
 }
 function next(){
-  S.i++; S.cells=['','']; S.sel=1; S.carry=false; S.input=''; S.tries=0; say('');
+  S.i++; S.cells=['','']; S.sel=1; S.picked=[]; S.carry=false; S.input=''; S.tries=0; say('');
   if(S.i>=S.list.length){ S.screen='end'; return render(); }
-  S.step=S.mode==='thamtu'?'chon':'lam'; render();
+  S.step=(S.mode==='thamtu'||TV_MC.includes(S.mode))?'chon':'lam'; render();
 }
 
 // ---------- Vẽ ----------
@@ -256,17 +347,38 @@ const nextBtn=()=>`<button class="big" data-act="next">${S.i+1<S.list.length?'C�
 function render(){
   const app=document.getElementById('app'); let h='';
   if(S.screen==='menu'){
-    h=`<h1>Đặt tính phạm vi 100</h1>
-    <p class="sub">Cộng, trừ có nhớ trong phạm vi 100. Nhớ 3 bước: <b>Đọc đề → Làm → Kiểm tra lại</b>. Làm chậm mà chắc mới được ⭐.</p>
+    h=`<h1>Hộp trò chơi Heo Mập</h1>
+    <p class="sub">Nhớ 3 bước: <b>Đọc đề → Làm → Kiểm tra lại</b>. Làm chậm mà chắc mới được ⭐.</p>
+    <h2 class="secthead">Toán: cộng, trừ phạm vi 100</h2>
     <div class="menu">
       <button class="mode" data-mode="dat"><b>✏️ Đặt tính rồi tính</b><small>${N_DAT} phép. Tính hàng đơn vị trước, rồi hàng chục. Có nút “nhớ 1” để con ghi nhớ.</small></button>
       <button class="mode" data-mode="nham"><b>🐢 Tính nhẩm</b><small>${N_NHAM} phép dễ: số tròn chục, cộng trừ không nhớ.</small></button>
       <button class="mode" data-mode="thamtu"><b>🕵️ Tìm lỗi của Gấu Bông</b><small>${N_THAMTU} phép Gấu Bông đặt tính vội. Con xem đúng hay sai, sai thì sửa.</small></button>
     </div>
-    <p class="note">Phụ huynh: ⭐ = đúng ngay; 🔍 = sai lần đầu nhưng bé tự sửa được; Sai = vẫn sai sau 2 lần. Sau mỗi phép, trò chơi hiện lời đọc từng bước để bé đọc theo. Các phép đổi ngẫu nhiên mỗi lần chơi.</p>`;
+    <h2 class="secthead">Tiếng Việt</h2>
+    <div class="menu">
+      <button class="mode" data-mode="xepcau"><b>🧩 Xếp từ thành câu</b><small>${N_XEP} câu. Bấm từng thẻ chữ theo đúng thứ tự, nhớ viết hoa đầu câu và dấu chấm cuối câu.</small></button>
+      <button class="mode" data-mode="tuloai"><b>🏷️ Từ chỉ gì?</b><small>${N_TULOAI} từ. Chọn: sự vật, hoạt động hay đặc điểm.</small></button>
+      <button class="mode" data-mode="daucau"><b>❓ Điền dấu câu</b><small>${N_DAU} câu. Chọn dấu chấm, dấu phẩy, dấu chấm hỏi hay dấu chấm than.</small></button>
+      <button class="mode" data-mode="chinhta"><b>✏️ Chọn chữ viết đúng</b><small>${N_CT} câu. s hay x, ch hay tr, r, d hay gi, ai hay ay, an hay ang.</small></button>
+    </div>
+    <p class="note">Phụ huynh: ⭐ = đúng ngay; 🔍 = sai lần đầu nhưng bé tự sửa được; Sai = vẫn sai sau 2 lần. Ở phần Toán, sau mỗi phép trò chơi hiện lời đọc từng bước để bé đọc theo. Các câu đổi ngẫu nhiên mỗi lần chơi.</p>`;
   } else if(S.screen==='play'){
     const q=cur(); let body;
-    if(S.mode==='dat'){
+    if(S.mode==='xepcau'){
+      if(S.step==='lam'){
+        const line=S.picked.map((i,k)=>`<button class="tile" data-unpick="${k}">${q.w[i]}</button>`).join('');
+        const pool=q.tiles.filter(i=>!S.picked.includes(i)).map(i=>`<button class="tile" data-pick="${i}">${q.w[i]}</button>`).join('');
+        body=`<p class="hint">Bấm các thẻ theo thứ tự để thành câu đúng. Bấm thẻ ở dòng trên để bỏ ra.</p>
+        <div class="tiles line">${line||'<span class="hint">Câu của con sẽ hiện ở đây</span>'}</div>
+        <div class="tiles">${pool}</div>
+        <button class="big" data-act="xep" ${S.picked.length<q.w.length?'disabled':''}>🔍 Đọc lại rồi – Nộp</button>`;
+      } else body=`<p class="hint">Câu đúng:</p><p class="sent">${joinCau(q.w)}</p><p class="hint">Chữ đầu câu viết hoa, cuối câu có dấu chấm.</p>${nextBtn()}`;
+    } else if(TV_MC.includes(S.mode)){
+      body = S.step==='chon'
+        ? `${q.html}<div class="opts" ${q.three?'style="grid-template-columns:1fr"':''}>${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}">${o}</button>`).join('')}</div>`
+        : `${q.after}<p class="hint">${q.explain}</p>${nextBtn()}`;
+    } else if(S.mode==='dat'){
       if(S.step==='lam'){
         const res=[0,1].map(i=>`<div><button class="cell ${S.sel===i?'on':''}" data-cell="${i}" aria-label="${i?'hàng đơn vị':'hàng chục'}">${S.cells[i]}</button></div>`).join('');
         const carry=`<button class="nho ${S.carry?'on':''}" data-act="carry">${S.carry?'nhớ 1':'+ nhớ'}</button>`;
@@ -304,12 +416,16 @@ document.addEventListener('click',e=>{
   else if(b.dataset.k) press(b.dataset.k);
   else if(b.dataset.cell){ S.sel=+b.dataset.cell; render(); }
   else if(b.dataset.say) choose(b.dataset.say==='1');
+  else if(b.dataset.opt) chooseOpt(+b.dataset.opt);
+  else if(b.dataset.pick){ S.picked.push(+b.dataset.pick); say(''); render(); }
+  else if(b.dataset.unpick){ S.picked.splice(+b.dataset.unpick,1); say(''); render(); }
+  else if(b.dataset.act==='xep') submitXep();
   else if(b.dataset.act==='carry'){ S.carry=!S.carry; render(); }
   else if(b.dataset.act==='next') next();
   else if(b.dataset.act==='menu'){ S=fresh(); render(); }
 });
 document.addEventListener('keydown',e=>{
-  if(!S||S.screen!=='play'||!['lam','sua'].includes(S.step)) return;
+  if(!S||S.screen!=='play'||!['dat','nham','thamtu'].includes(S.mode)||!['lam','sua'].includes(S.step)) return;
   if(/^[0-9]$/.test(e.key)) press(e.key);
   else if(e.key==='Backspace') press('del');
   else if(e.key==='Enter'){ e.preventDefault(); press('ok'); }
