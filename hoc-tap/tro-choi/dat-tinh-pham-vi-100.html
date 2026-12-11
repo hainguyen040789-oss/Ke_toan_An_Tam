@@ -1,0 +1,319 @@
+<title>Đặt tính phạm vi 100</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: một cột như trang vở ô li; phép tính đặt thẳng cột ở giữa, bàn phím số to bên dưới */
+:root{
+  --paper:#fbfcff; --grid:#dfe7f6; --ink:#4b2a8c; --ink-soft:#6f5a9c;
+  --red:#d6363b; --star:#f4b400; --ok:#1f8a4c; --card:#ffffff; --line:#c9d3ea;
+  --key:#efeaf9; --key-press:#ddd2f3; --sel:#fff0b3;
+  --f-display:"Baloo 2","Nunito",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1c2420; --grid:#26302b; --ink:#f1ecdf; --ink-soft:#b9b3a3;
+  --red:#ff7a6e; --star:#ffd24a; --ok:#6fd49a; --card:#232d28; --line:#3a4640;
+  --key:#2c3832; --key-press:#3a4a42; --sel:#5a4a12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1c2420; --grid:#26302b; --ink:#f1ecdf; --ink-soft:#b9b3a3;
+  --red:#ff7a6e; --star:#ffd24a; --ok:#6fd49a; --card:#232d28; --line:#3a4640;
+  --key:#2c3832; --key-press:#3a4a42; --sel:#5a4a12; color-scheme:dark}
+html,body{height:100%}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:17px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:16px 28px;
+}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:1.1;margin:0;text-wrap:balance}
+.sub{color:var(--ink-soft);margin:0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;font-weight:800}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.hint{text-align:center;color:var(--ink-soft);margin:0;font-weight:700}
+.msg{text-align:center;font-weight:800;font-size:1.1rem;margin:0;min-height:1.4em}
+.msg.bad{color:var(--red)} .msg.good{color:var(--ok)}
+
+/* Phép tính đặt cột: 3 cột = dấu | chục | đơn vị */
+.col{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;font-family:var(--f-display);font-weight:800;font-size:3rem;line-height:1;font-variant-numeric:tabular-nums;row-gap:6px}
+.col > div{height:64px;display:flex;align-items:center;justify-content:center}
+.col .carry{height:30px;font-size:1.3rem}
+.col .sign{font-size:2.4rem}
+.col .rule{grid-column:1 / 4;height:0;border-top:4px solid var(--ink)}
+.colhead{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;font-size:.8rem;font-weight:800;color:var(--ink-soft);text-align:center;letter-spacing:.04em;text-transform:uppercase}
+.cell{width:56px;height:60px;border:3px dashed var(--line);border-radius:12px;background:none;font:inherit;color:var(--ink);cursor:pointer;padding:0}
+.cell.on{border-style:solid;border-color:var(--ink);background:var(--sel)}
+.nho{font-family:var(--f-body);font-size:.85rem;font-weight:800;border:2px dashed var(--line);border-radius:999px;padding:2px 8px;background:none;color:var(--ink-soft);cursor:pointer}
+.nho.on{border-style:solid;border-color:var(--red);color:var(--red)}
+.redpen{color:var(--red)}
+.strike{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:4px}
+.loi{margin:0;padding-left:1.2em;font-weight:700;line-height:1.6}
+
+.prob{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,10vw,3.2rem);text-align:center;line-height:1.15;font-variant-numeric:tabular-nums}
+.box{display:inline-block;min-width:1.6em;border-bottom:4px solid var(--ink)}
+.box.empty{color:var(--line)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button{font-family:var(--f-display);font-weight:800;cursor:pointer;border:none;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.pad button{background:var(--key);font-size:1.9rem;padding:10px 0;border-radius:14px}
+.pad button:active{background:var(--key-press)}
+.pad .del{font-size:1.2rem}
+.pad .go{background:var(--ink);color:var(--paper);font-size:1.05rem;line-height:1.15}
+.big{background:var(--ink);color:var(--paper);font-size:1.3rem;padding:14px 18px;border-radius:14px;width:100%}
+.ghost{background:var(--key);font-size:1.15rem;padding:12px 16px;border-radius:14px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yes{background:var(--ok);color:var(--paper);font-size:1.4rem;padding:16px;border-radius:14px}
+.no{background:var(--red);color:var(--paper);font-size:1.4rem;padding:16px;border-radius:14px}
+.menu{display:grid;gap:12px}
+.mode{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.mode b{font-size:1.4rem}
+.mode small{font-family:var(--f-body);font-weight:700;color:var(--ink-soft);font-size:.95rem}
+.stars{font-size:2rem;text-align:center;letter-spacing:4px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:6px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.note{font-size:.95rem;color:var(--ink-soft);margin:0}
+@media (max-width:360px){.col,.colhead{grid-template-columns:repeat(3,54px)}.cell{width:48px}}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(.92)}70%{transform:scale(1.04)}100%{transform:scale(1)}}}
+</style>
+
+<main id="app"></main>
+
+<script>
+const N_DAT=8, N_NHAM=10, N_THAMTU=6;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+
+// ---------- Sinh phép tính trong phạm vi 100 (kết quả luôn có 2 chữ số) ----------
+function genAdd(nho){
+  let ta,ua,tb,ub;
+  for(;;){
+    ta=rnd(1,8); ua=rnd(0,9); tb=Math.random()<0.25?0:rnd(1,8); ub=rnd(1,9);
+    const c=(ua+ub>=10)?1:0;
+    if(c!==(nho?1:0)) continue;
+    if(ta+tb+c>9) continue;
+    if(tb===0 && ub===0) continue;
+    break;
+  }
+  const a=ta*10+ua, b=tb*10+ub; return {op:'+',a,b,ans:a+b,nho};
+}
+function genSub(nho){
+  let ta,ua,tb,ub;
+  for(;;){
+    ta=rnd(2,9); ua=rnd(0,9); tb=Math.random()<0.25?0:rnd(1,8); ub=rnd(1,9);
+    const c=(ua<ub)?1:0;
+    if(c!==(nho?1:0)) continue;
+    if(ta-tb-c<1) continue;
+    break;
+  }
+  const a=ta*10+ua, b=tb*10+ub; return {op:'−',a,b,ans:a-b,nho};
+}
+const genDat=()=>{ const nho=Math.random()<0.7; return Math.random()<0.5?genAdd(nho):genSub(nho); };
+
+// Lời đọc khi đặt tính, theo cách cô dạy trên lớp
+function loiDoc(q){
+  const ta=Math.floor(q.a/10), ua=q.a%10, tb=Math.floor(q.b/10), ub=q.b%10;
+  const L=[];
+  if(q.op==='+'){
+    const s=ua+ub;
+    L.push(`${ua} cộng ${ub} bằng ${s}, viết ${s%10}${s>=10?', nhớ 1':''}.`);
+    const c=s>=10?1:0, t=ta+tb+c;
+    if(tb===0) L.push(c?`${ta} thêm 1 bằng ${t}, viết ${t}.`:`Hạ ${ta}, viết ${ta}.`);
+    else L.push(c?`${ta} cộng ${tb} bằng ${ta+tb}, thêm 1 bằng ${t}, viết ${t}.`:`${ta} cộng ${tb} bằng ${t}, viết ${t}.`);
+  } else {
+    if(ua<ub){ L.push(`${ua} không trừ được ${ub}, lấy 1${ua} trừ ${ub} bằng ${10+ua-ub}, viết ${10+ua-ub}, nhớ 1.`);
+      const t=ta-tb-1;
+      L.push(tb===0?`${ta} trừ 1 bằng ${t}, viết ${t}.`:`${tb} thêm 1 bằng ${tb+1}; ${ta} trừ ${tb+1} bằng ${t}, viết ${t}.`);
+    } else { L.push(`${ua} trừ ${ub} bằng ${ua-ub}, viết ${ua-ub}.`);
+      const t=ta-tb; L.push(tb===0?`Hạ ${ta}, viết ${ta}.`:`${ta} trừ ${tb} bằng ${t}, viết ${t}.`);
+    }
+  }
+  return L;
+}
+
+// Tính nhẩm: tròn chục, cộng/trừ không nhớ
+function genNham(){
+  const k=rnd(0,3);
+  if(k===0){ const x=rnd(1,8), y=rnd(1,9-x); return Math.random()<0.5?{op:'+',a:x*10,b:y*10,ans:(x+y)*10}:{op:'−',a:(x+y)*10,b:y*10,ans:x*10}; }
+  if(k===1){ const t=rnd(1,9), u=rnd(0,8), v=rnd(1,9-u); return {op:'+',a:t*10+u,b:v,ans:t*10+u+v}; }
+  if(k===2){ const t=rnd(1,9), u=rnd(1,9), v=rnd(1,u); return {op:'−',a:t*10+u,b:v,ans:t*10+u-v}; }
+  const t=rnd(1,8), u=rnd(0,9), v=rnd(1,9-t);
+  return Math.random()<0.5?{op:'+',a:t*10+u,b:v*10,ans:(t+v)*10+u}:{op:'−',a:(t+v)*10+u,b:v*10,ans:t*10+u};
+}
+
+// Thám tử: lỗi hay gặp khi đặt tính
+function genThamTu(){
+  const right=Math.random()<0.35;
+  const q=Math.random()<0.5?genAdd(true):genSub(true);
+  if(right) return {...q,shown:q.ans,right:true,why:''};
+  const ta=Math.floor(q.a/10), ua=q.a%10, tb=Math.floor(q.b/10), ub=q.b%10;
+  if(q.op==='+') return {...q,shown:q.ans-10,right:false,why:'Gấu Bông quên nhớ 1 sang hàng chục.'};
+  if(Math.random()<0.5) return {...q,shown:(ta-tb)*10+(ub-ua),right:false,why:`Gấu Bông lấy ${ub} trừ ${ua} (trừ ngược). Phải là: ${ua} không trừ được ${ub}, lấy 1${ua} trừ ${ub}, nhớ 1.`};
+  return {...q,shown:q.ans+10,right:false,why:'Gấu Bông mượn 10 ở hàng đơn vị nhưng quên trả 1 ở hàng chục.'};
+}
+
+// ---------- Trạng thái ----------
+let S;
+const fresh=()=>({screen:'menu',mode:null,list:[],i:0,step:'',cells:['',''],sel:1,carry:false,input:'',msg:'',msgCls:'',stars:0,tuSua:0,sai:0,tries:0,log:[]});
+function start(d){ S=(d&&d.S)||fresh(); render(); }
+window.claude?.hot?.snapshot?.(()=>({S}));
+const cur=()=>S.list[S.i];
+function say(t,c){ S.msg=t; S.msgCls=c||''; }
+
+function beginMode(m){
+  S=fresh(); S.mode=m; S.screen='play';
+  const n={dat:N_DAT,nham:N_NHAM,thamtu:N_THAMTU}[m], g={dat:genDat,nham:genNham,thamtu:genThamTu}[m];
+  S.list=Array.from({length:n},g);
+  S.step = m==='thamtu'?'chon':'lam';
+  render();
+}
+
+function press(k){
+  if(S.mode==='dat'){
+    if(k==='ok') return submitDat();
+    if(k==='del'){ S.cells[S.sel]=''; }
+    else { S.cells[S.sel]=k; if(S.sel===1) S.sel=0; }   // viết hàng đơn vị trước, rồi sang hàng chục
+    say(''); return render();
+  }
+  if(k==='ok') return submitNum();
+  if(k==='del') S.input=S.input.slice(0,-1); else if(S.input.length<2) S.input+=k;
+  say(''); render();
+}
+
+function submitDat(){
+  const q=cur();
+  if(S.cells[0]===''||S.cells[1]===''){ say('Con điền đủ hàng chục và hàng đơn vị nhé!','bad'); return render(); }
+  const v=+(S.cells[0]+S.cells[1]);
+  if(v===q.ans) return finish(S.tries===0, true);
+  S.tries++;
+  if(S.tries>=2) return finish(false,false);
+  const okU = +S.cells[1]===q.ans%10;
+  say(okU ? (q.nho?'Hàng chục chưa đúng. Con nhớ 1 chưa? 🔍':'Hàng chục chưa đúng. Con tính lại hàng chục nhé 🔍')
+          : 'Hàng đơn vị chưa đúng. Con tính lại hàng đơn vị nhé 🔍','bad');
+  S.sel = okU?0:1; render();
+}
+function submitNum(){
+  const q=cur();
+  if(S.input===''){ say('Con điền số vào ô trống đã nhé!','bad'); return render(); }
+  if(+S.input===q.ans) return finish(S.tries===0,true);
+  S.tries++;
+  if(S.tries>=2) return finish(false,false);
+  say('Chưa đúng. Con tính lại thật chậm nhé 🔍','bad'); S.input=''; render();
+}
+function choose(saysRight){
+  const q=cur();
+  if(saysRight===q.right){
+    if(q.right) return finish(S.tries===0,true);
+    S.step='sua'; S.input=''; say('Đúng là sai rồi! Con sửa lại cho đúng nhé.','good'); return render();
+  }
+  S.tries++;
+  if(S.tries>=2) return finish(false,false);
+  say(q.right?'Con tính lại xem, Gấu Bông làm đúng đấy!':'Con xem lại từng hàng nhé, có chỗ chưa đúng đâu 🔍','bad'); render();
+}
+
+function finish(clean,ok){
+  const q=cur(); let kq;
+  if(ok&&clean){ S.stars++; kq='⭐'; say('Đúng rồi! Con được 1 ⭐','good'); }
+  else if(ok){ S.tuSua++; kq='🔍'; say('Giỏi! Con xem lại và sửa được rồi.','good'); }
+  else { S.sai++; kq='✗'; say('Chưa đúng. Con xem cách làm đúng ở trên nhé.','bad'); }
+  S.log.push({p:`${q.a} ${q.op} ${q.b} = ${q.ans}`,kq}); S.step='xong'; render();
+}
+function next(){
+  S.i++; S.cells=['','']; S.sel=1; S.carry=false; S.input=''; S.tries=0; say('');
+  if(S.i>=S.list.length){ S.screen='end'; return render(); }
+  S.step=S.mode==='thamtu'?'chon':'lam'; render();
+}
+
+// ---------- Vẽ ----------
+function keypad(label){
+  const ks=['1','2','3','4','5','6','7','8','9','del','0','ok'];
+  return `<div class="pad">${ks.map(k=>`<button data-k="${k}" class="${k==='del'?'del':k==='ok'?'go':''}" aria-label="${k==='del'?'Xoá':k==='ok'?label:k}">${k==='del'?'⌫ Xoá':k==='ok'?label:k}</button>`).join('')}</div>`;
+}
+const digits=n=>[n>=10?String(Math.floor(n/10)):'', String(n%10)];
+function column(q,resultHTML,carryHTML){
+  const A=digits(q.a), B=digits(q.b);
+  return `<div class="colhead"><span></span><span>chục</span><span>đơn vị</span></div>
+  <div class="col pop">
+    <div class="carry"></div><div class="carry">${carryHTML||''}</div><div class="carry"></div>
+    <div></div><div>${A[0]}</div><div>${A[1]}</div>
+    <div class="sign">${q.op}</div><div>${B[0]}</div><div>${B[1]}</div>
+    <div class="rule"></div>
+    <div></div>${resultHTML}
+  </div>`;
+}
+const boxv=()=>`<span class="box ${S.input===''?'empty':''}">${S.input===''?'?':S.input}</span>`;
+const loiHTML=q=>`<ol class="loi">${loiDoc(q).map(l=>`<li>${l}</li>`).join('')}</ol>`;
+function header(){
+  const n=S.list.length;
+  return `<div class="bar"><span class="chip">Câu ${Math.min(S.i+1,n)}/${n}</span><span class="chip">⭐ ${S.stars}</span><span class="chip">🔍 ${S.tuSua}</span><span class="chip">Sai ${S.sai}</span></div>`;
+}
+const nextBtn=()=>`<button class="big" data-act="next">${S.i+1<S.list.length?'Câu tiếp theo →':'Xem kết quả'}</button>`;
+
+function render(){
+  const app=document.getElementById('app'); let h='';
+  if(S.screen==='menu'){
+    h=`<h1>Đặt tính phạm vi 100</h1>
+    <p class="sub">Cộng, trừ có nhớ trong phạm vi 100. Nhớ 3 bước: <b>Đọc đề → Làm → Kiểm tra lại</b>. Làm chậm mà chắc mới được ⭐.</p>
+    <div class="menu">
+      <button class="mode" data-mode="dat"><b>✏️ Đặt tính rồi tính</b><small>${N_DAT} phép. Tính hàng đơn vị trước, rồi hàng chục. Có nút “nhớ 1” để con ghi nhớ.</small></button>
+      <button class="mode" data-mode="nham"><b>🐢 Tính nhẩm</b><small>${N_NHAM} phép dễ: số tròn chục, cộng trừ không nhớ.</small></button>
+      <button class="mode" data-mode="thamtu"><b>🕵️ Tìm lỗi của Gấu Bông</b><small>${N_THAMTU} phép Gấu Bông đặt tính vội. Con xem đúng hay sai, sai thì sửa.</small></button>
+    </div>
+    <p class="note">Phụ huynh: ⭐ = đúng ngay; 🔍 = sai lần đầu nhưng bé tự sửa được; Sai = vẫn sai sau 2 lần. Sau mỗi phép, trò chơi hiện lời đọc từng bước để bé đọc theo. Các phép đổi ngẫu nhiên mỗi lần chơi.</p>`;
+  } else if(S.screen==='play'){
+    const q=cur(); let body;
+    if(S.mode==='dat'){
+      if(S.step==='lam'){
+        const res=[0,1].map(i=>`<div><button class="cell ${S.sel===i?'on':''}" data-cell="${i}" aria-label="${i?'hàng đơn vị':'hàng chục'}">${S.cells[i]}</button></div>`).join('');
+        const carry=`<button class="nho ${S.carry?'on':''}" data-act="carry">${S.carry?'nhớ 1':'+ nhớ'}</button>`;
+        body=`${column(q,res,carry)}<p class="hint">Bắt đầu từ hàng <b>đơn vị</b> (bên phải). Bấm vào ô để chọn.</p>${keypad('🔍 Kiểm tra rồi – Nộp')}`;
+      } else {
+        const d=digits(q.ans);
+        body=`${column(q,`<div>${d[0]}</div><div>${d[1]}</div>`,q.nho?'<span class="redpen">1</span>':'')}<p class="hint">Đọc theo nhé:</p>${loiHTML(q)}${nextBtn()}`;
+      }
+    } else if(S.mode==='nham'){
+      body = S.step==='lam'
+        ? `<div class="prob pop">${q.a} ${q.op} ${q.b} = ${boxv()}</div>${keypad('🔍 Kiểm tra rồi – Nộp')}`
+        : `<div class="prob">${q.a} ${q.op} ${q.b} = ${q.ans}</div>${nextBtn()}`;
+    } else {
+      const d=digits(q.shown);
+      if(S.step==='chon') body=`<p class="hint">Gấu Bông đặt tính thế này:</p>${column(q,`<div>${d[0]}</div><div>${d[1]}</div>`)}<p class="hint">Con tính lại từng hàng. Gấu Bông làm đúng hay sai?</p><div class="two"><button class="yes" data-say="1">✓ Đúng</button><button class="no" data-say="0">✗ Sai</button></div>`;
+      else if(S.step==='sua') body=`<div class="prob"><span class="strike">${q.a} ${q.op} ${q.b} = ${q.shown}</span></div><div class="prob pop"><span class="redpen">Sửa:</span> ${q.a} ${q.op} ${q.b} = ${boxv()}</div>${keypad('Nộp')}`;
+      else { const c=digits(q.ans); body=`${column(q,`<div>${c[0]}</div><div>${c[1]}</div>`,'<span class="redpen">1</span>')}${q.right?'<p class="hint">Gấu Bông làm đúng.</p>':`<p class="hint">${q.why}</p>`}${loiHTML(q)}${nextBtn()}`; }
+    }
+    h=`${header()}<div class="card">${body}<p class="msg ${S.msgCls}">${S.msg}</p></div><button class="ghost" data-act="menu">← Về trang đầu</button>`;
+  } else {
+    const n=S.list.length, perfect=S.sai===0;
+    h=`<h1>${perfect?'Tuyệt vời! 🎉':'Xong rồi!'}</h1>
+    <div class="card"><div class="stars">${'⭐'.repeat(S.stars)||'—'}</div>
+    <p class="msg ${perfect?'good':''}">${S.stars}/${n} đúng ngay · ${S.tuSua} tự sửa · ${S.sai} sai</p>
+    <p class="hint">${perfect?'Không sai phép nào. Con kiểm tra rất cẩn thận!':'Lần sau mình tính chậm hơn và nhớ kiểm tra lại nhé.'}</p></div>
+    <div class="card"><b>Bảng ghi cho phụ huynh</b><table>${S.log.map(r=>`<tr><td>${r.p}</td><td>${r.kq}</td></tr>`).join('')}</table></div>
+    <div class="two"><button class="big" data-mode="${S.mode}">Chơi lại</button><button class="ghost" data-act="menu">Trang đầu</button></div>`;
+  }
+  app.innerHTML=h;
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.mode) beginMode(b.dataset.mode);
+  else if(b.dataset.k) press(b.dataset.k);
+  else if(b.dataset.cell){ S.sel=+b.dataset.cell; render(); }
+  else if(b.dataset.say) choose(b.dataset.say==='1');
+  else if(b.dataset.act==='carry'){ S.carry=!S.carry; render(); }
+  else if(b.dataset.act==='next') next();
+  else if(b.dataset.act==='menu'){ S=fresh(); render(); }
+});
+document.addEventListener('keydown',e=>{
+  if(!S||S.screen!=='play'||!['lam','sua'].includes(S.step)) return;
+  if(/^[0-9]$/.test(e.key)) press(e.key);
+  else if(e.key==='Backspace') press('del');
+  else if(e.key==='Enter'){ e.preventDefault(); press('ok'); }
+});
+
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
