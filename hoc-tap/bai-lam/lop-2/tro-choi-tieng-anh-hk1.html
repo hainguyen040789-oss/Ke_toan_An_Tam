@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn Tiếng Anh lớp 2</title>
+<meta name="claude:search" content="Trò chơi ôn tập Tiếng Anh lớp 2 học kỳ 1 cho trẻ em, gồm nghe và chọn tranh, nhìn tranh chọn từ, điền chữ cái còn thiếu và thám tử tìm từ viết sai. Bé chọn đáp án, kiểm tra lại rồi mới chốt, cuối lượt được sao. Giao diện vàng nắng, tranh vẽ đồ vật và con vật, giống app học từ vựng cho thiếu nhi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d2a5c);--ink:light-dark(#1b2557,#fff7da);--card:light-dark(#fffdf4,#26356f);--line:light-dark(#1b2557,#0f1838);--blue:#2f5bd8;--accent:#ff5a5f;--ok:#22a861;--soft:light-dark(#fff1b8,#31428a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}
+h2{font-size:clamp(24px,4vw,32px)}
+.wrap{max-width:900px;margin:0 auto;padding:20px max(16px,4vw) 40px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+header svg{width:72px;height:72px;flex:none}
+header p{margin:4px 0 0;font-weight:700}
+button{font:800 17px/1.2 Nunito,sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:18px;min-height:48px;padding:10px 16px;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+button[disabled]{opacity:.45;cursor:default}button.right[disabled],button.wrong[disabled]{opacity:1}
+details.parent summary{cursor:pointer;min-height:32px}
+.console{background:var(--card);border:4px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--line);padding:clamp(16px,3vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:18px}
+.games button{display:grid;gap:6px;justify-items:center;text-align:center;padding:16px 10px;min-height:170px}
+.games svg{width:72px;height:72px}
+.games small{font-weight:600;font-size:14px}
+.games .all{background:var(--accent);color:#fff}
+.label{font-weight:800;margin:0 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--accent)}.dots i.now{background:var(--bg)}
+.prompt{display:grid;justify-items:center;gap:10px;text-align:center;margin:6px 0 16px}
+.prompt .pic{width:min(46vw,190px);aspect-ratio:1;background:var(--soft);border-radius:24px;border:3px solid var(--line);display:grid;place-items:center}
+.prompt .pic svg{width:86%;height:86%}
+.word{font:800 clamp(34px,8vw,54px)/1 "Baloo 2",sans-serif;letter-spacing:.06em}
+.word b{display:inline-block;min-width:.8em;border-bottom:5px solid var(--accent);color:var(--accent)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choices.pics button{aspect-ratio:1;padding:8px;display:grid;place-items:center;background:var(--soft)}
+.choices.pics svg{width:88%;height:88%}
+.choices.txt button{font-size:clamp(22px,5vw,30px);font-family:"Baloo 2",sans-serif;min-height:72px}
+.choices.letters{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices.letters button{font-size:40px;font-family:"Baloo 2",sans-serif;min-height:84px}
+.choices button.sel{border-color:var(--blue);box-shadow:0 4px 0 var(--blue);outline:4px solid var(--blue)}
+.choices button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.choices button.wrong{background:var(--accent);color:#fff;border-color:var(--accent)}
+.check{margin-top:16px;display:grid;gap:10px;justify-items:center;text-align:center}
+.check .go{background:var(--ok);color:#fff;width:100%;max-width:420px;font-size:20px;min-height:58px}
+.check .next{background:var(--blue);color:#fff;width:100%;max-width:420px;font-size:20px;min-height:58px}
+.fb{font:800 22px/1.2 "Baloo 2",sans-serif;min-height:28px}
+.say{background:var(--blue);color:#fff}
+.parent{font-size:14px;font-weight:600;opacity:.85}
+.parent b{font-weight:800}
+.end{display:grid;gap:14px;justify-items:center;text-align:center}
+.stars{display:flex;gap:6px}
+.stars svg{width:64px;height:64px}
+.miss{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.miss span{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:800}
+.hist{margin-top:20px;font-size:15px}
+.hist table{border-collapse:collapse;width:100%}
+.hist td,.hist th{border-bottom:2px solid var(--soft);padding:6px 4px;text-align:start}
+.note{font-size:14px;font-weight:600;margin-top:14px;opacity:.85}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="92" rx="34" ry="5" fill="#0003"/><circle cx="50" cy="52" r="38" fill="#ffb3c1" stroke="#1b2557" stroke-width="3"/><path d="M20 28 L16 8 L36 20Z M80 28 L84 8 L64 20Z" fill="#ff8fa6" stroke="#1b2557" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="44" r="5" fill="#1b2557"/><circle cx="64" cy="44" r="5" fill="#1b2557"/><ellipse cx="50" cy="62" rx="15" ry="11" fill="#ff8fa6" stroke="#1b2557" stroke-width="3"/><circle cx="45" cy="62" r="3" fill="#1b2557"/><circle cx="55" cy="62" r="3" fill="#1b2557"/><path d="M40 78 Q50 84 60 78" fill="none" stroke="#1b2557" stroke-width="3" stroke-linecap="round"/></svg>
+<div><h1>Heo Mập ôn Tiếng Anh</h1><p>Lớp 2 · Học kỳ I · Nghe kỹ → Chọn → Kiểm tra lại</p></div>
+</header>
+
+<main class="console" id="app" aria-live="polite">
+<section id="menu">
+<p class="label">Con ôn phần nào?</p>
+<div class="row seg" id="scope">
+<button type="button" id="sc-mid" data-s="mid" aria-pressed="false">Giữa kỳ I · Unit 1–4</button>
+<button type="button" id="sc-end" data-s="end" aria-pressed="true">Cuối kỳ I · Unit 1–8</button>
+</div>
+<div class="games" id="games"></div>
+<div class="hist" id="hist"></div>
+<p class="note">Từ vựng là gợi ý theo chủ đề sách Global Success 2, ba mẹ đối chiếu lại với sách của bé. Nút loa đọc bằng giọng của máy, nếu máy không đọc được thì ba mẹ đọc giúp câu in nhỏ bên dưới.</p>
+</section>
+
+<section id="play" class="hide">
+<div class="top"><button type="button" id="quit">← Về menu</button><div class="dots" id="dots"></div><strong id="count"></strong></div>
+<div class="prompt" id="prompt"></div>
+<div class="choices" id="choices"></div>
+<div class="check">
+<div class="fb" id="fb"></div>
+<button type="button" class="go" id="go" disabled>Con kiểm tra lại rồi – Chốt!</button>
+<button type="button" class="next hide" id="next">Câu tiếp theo →</button>
+</div>
+</section>
+
+<section id="end" class="hide end"></section>
+</main>
+</div>
+
+<script>
+{
+const S='stroke="#1b2557" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const sh='<ellipse cx="50" cy="91" rx="32" ry="5" fill="#0002"/>';
+const P={
+cake:`${sh}<rect x="14" y="84" width="72" height="6" rx="3" fill="#cfd8ff" ${S}/><rect x="20" y="56" width="60" height="28" rx="6" fill="#ff9fb8" ${S}/><rect x="30" y="38" width="40" height="18" rx="5" fill="#fff1c9" ${S}/><path d="M20 66 Q30 72 40 66 T60 66 T80 66" fill="none" stroke="#fff" stroke-width="4"/><rect x="47" y="22" width="6" height="16" fill="#5aa9ff" ${S}/><path d="M50 8 Q56 16 50 20 Q44 16 50 8Z" fill="#ffb020"/>`,
+balloon:`<path d="M50 70 Q44 80 52 88 Q58 94 50 99" fill="none" ${S}/><ellipse cx="50" cy="38" rx="26" ry="31" fill="#ff5a5f" ${S}/><path d="M46 69 L54 69 L50 74Z" fill="#ff5a5f" ${S}/><ellipse cx="40" cy="26" rx="6" ry="10" fill="#fff" opacity=".55"/>`,
+candle:`${sh}<rect x="38" y="34" width="24" height="56" rx="4" fill="#7cc4ff" ${S}/><path d="M38 50 L62 44 M38 66 L62 60 M38 82 L62 76" stroke="#fff" stroke-width="4"/><path d="M50 30 L50 34" ${S}/><path d="M50 6 Q62 20 50 30 Q38 20 50 6Z" fill="#ffb020" ${S}/><path d="M50 16 Q55 22 50 27 Q45 22 50 16Z" fill="#fff3a0"/>`,
+pizza:`${sh}<path d="M14 24 Q50 6 86 24 L50 88Z" fill="#ffd36b" ${S}/><path d="M14 24 Q50 6 86 24" fill="none" stroke="#c97a2c" stroke-width="9" stroke-linecap="round"/><circle cx="40" cy="38" r="7" fill="#e2483d" ${S}/><circle cx="60" cy="40" r="7" fill="#e2483d" ${S}/><circle cx="50" cy="60" r="6" fill="#e2483d" ${S}/><circle cx="36" cy="52" r="2.5" fill="#3a9b4a"/><circle cx="62" cy="56" r="2.5" fill="#3a9b4a"/>`,
+kite:`<path d="M50 6 L80 38 L50 72 L20 38Z" fill="#ff5a5f" ${S}/><path d="M50 6 L50 72 M20 38 L80 38" ${S}/><path d="M50 6 L80 38 L50 38Z" fill="#ffd23f"/><path d="M50 38 L20 38 L50 72Z" fill="#2f5bd8"/><path d="M50 6 L80 38 L50 72 L20 38Z" fill="none" ${S}/><path d="M50 72 Q40 82 52 88 Q62 94 50 99" fill="none" ${S}/><path d="M44 82 l8 -4 M48 92 l8 -2" stroke="#22a861" stroke-width="5" stroke-linecap="round"/>`,
+bike:`${sh}<circle cx="26" cy="66" r="18" fill="none" ${S} stroke-width="5"/><circle cx="74" cy="66" r="18" fill="none" ${S} stroke-width="5"/><path d="M26 66 L42 40 L66 40 L74 66 M42 40 L52 66 L66 40 M26 66 L52 66" fill="none" stroke="#ff5a5f" stroke-width="5" stroke-linejoin="round"/><path d="M36 34 L48 34 M64 40 L60 28 L70 26" ${S} fill="none"/><circle cx="52" cy="66" r="4" fill="#1b2557"/>`,
+kitten:`${sh}<path d="M20 40 L22 12 L42 28Z M80 40 L78 12 L58 28Z" fill="#ffae4d" ${S}/><ellipse cx="50" cy="54" rx="34" ry="32" fill="#ffae4d" ${S}/><path d="M26 18 L36 28 M74 18 L64 28" stroke="#ff8fa6" stroke-width="4"/><circle cx="38" cy="48" r="5" fill="#1b2557"/><circle cx="62" cy="48" r="5" fill="#1b2557"/><path d="M46 60 L54 60 L50 65Z" fill="#ff5a5f"/><path d="M50 65 Q44 72 40 68 M50 65 Q56 72 60 68 M30 60 L12 56 M30 64 L12 66 M70 60 L88 56 M70 64 L88 66" fill="none" ${S} stroke-width="2"/>`,
+ball:`${sh}<circle cx="50" cy="50" r="36" fill="#fff" ${S}/><path d="M50 14 A36 36 0 0 1 86 50 L50 50Z" fill="#ff5a5f"/><path d="M50 86 A36 36 0 0 1 14 50 L50 50Z" fill="#2f5bd8"/><circle cx="50" cy="50" r="36" fill="none" ${S}/><circle cx="50" cy="50" r="7" fill="#ffd23f" ${S}/>`,
+sea:`<rect x="6" y="10" width="88" height="80" rx="14" fill="#bfe6ff"/><circle cx="74" cy="28" r="9" fill="#ffd23f"/><path d="M6 50 Q17 42 28 50 T50 50 T72 50 T94 50 V76 Q94 90 80 90 H20 Q6 90 6 76Z" fill="#2f8fe0"/><path d="M6 64 Q17 56 28 64 T50 64 T72 64 T94 64" fill="none" stroke="#fff" stroke-width="4"/><rect x="6" y="10" width="88" height="80" rx="14" fill="none" ${S}/>`,
+sand:`<rect x="6" y="10" width="88" height="80" rx="14" fill="#bfe6ff"/><path d="M6 60 Q40 40 94 58 V76 Q94 90 80 90 H20 Q6 90 6 76Z" fill="#f3c97a"/><circle cx="30" cy="72" r="2" fill="#c99a48"/><circle cx="60" cy="76" r="2" fill="#c99a48"/><circle cx="76" cy="68" r="2" fill="#c99a48"/><path d="M44 52 L62 52 L58 74 L48 74Z" fill="#ff5a5f" ${S}/><path d="M46 52 Q53 40 60 52" fill="none" ${S}/><rect x="6" y="10" width="88" height="80" rx="14" fill="none" ${S}/>`,
+sun:`<g ${S}><path d="M50 4 V16 M50 84 V96 M4 50 H16 M84 50 H96 M17 17 L26 26 M74 74 L83 83 M83 17 L74 26 M26 74 L17 83" stroke="#ffb020" stroke-width="6"/></g><circle cx="50" cy="50" r="26" fill="#ffd23f" ${S}/><circle cx="42" cy="46" r="3" fill="#1b2557"/><circle cx="58" cy="46" r="3" fill="#1b2557"/><path d="M40 56 Q50 64 60 56" fill="none" ${S}/>`,
+boat:`<path d="M6 82 Q20 76 34 82 T62 82 T94 82" fill="none" stroke="#2f8fe0" stroke-width="5"/><path d="M14 62 H86 L74 80 H26Z" fill="#c9773a" ${S}/><path d="M50 10 V62" ${S}/><path d="M52 12 L80 56 H52Z" fill="#fff" ${S}/><path d="M48 20 L26 56 H48Z" fill="#ff5a5f" ${S}/>`,
+river:`<rect x="6" y="10" width="88" height="80" rx="14" fill="#8fd17a"/><path d="M40 10 Q20 40 46 56 T52 90 H76 Q64 70 70 56 Q76 40 62 10Z" fill="#3b9cf0"/><path d="M46 30 Q40 38 48 46 M60 66 Q56 74 62 80" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="6" y="10" width="88" height="80" rx="14" fill="none" ${S}/>`,
+rainbow:`<path d="M10 80 A40 40 0 0 1 90 80" fill="none" stroke="#ff5a5f" stroke-width="9"/><path d="M19 80 A31 31 0 0 1 81 80" fill="none" stroke="#ffb020" stroke-width="9"/><path d="M28 80 A22 22 0 0 1 72 80" fill="none" stroke="#ffe14d" stroke-width="9"/><path d="M37 80 A13 13 0 0 1 63 80" fill="none" stroke="#22a861" stroke-width="9"/><ellipse cx="16" cy="82" rx="14" ry="9" fill="#fff" ${S}/><ellipse cx="84" cy="82" rx="14" ry="9" fill="#fff" ${S}/>`,
+road:`<rect x="6" y="10" width="88" height="80" rx="14" fill="#8fd17a"/><rect x="6" y="10" width="88" height="34" rx="14" fill="#bfe6ff"/><path d="M44 40 H56 L84 90 H16Z" fill="#6b6f80"/><path d="M50 46 V52 M50 60 V68 M50 76 V86" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="6" y="10" width="88" height="80" rx="14" fill="none" ${S}/>`,
+tree:`${sh}<path d="M42 90 L44 56 H56 L58 90Z" fill="#a9673a" ${S}/><circle cx="50" cy="36" r="26" fill="#3fb052" ${S}/><circle cx="30" cy="52" r="15" fill="#3fb052" ${S}/><circle cx="70" cy="52" r="15" fill="#3fb052" ${S}/><circle cx="42" cy="30" r="6" fill="#7bd36a"/><circle cx="60" cy="44" r="4" fill="#ff5a5f"/><circle cx="36" cy="52" r="4" fill="#ff5a5f"/>`,
+book:`${sh}<path d="M50 26 Q32 16 10 22 V82 Q32 76 50 86 Q68 76 90 82 V22 Q68 16 50 26Z" fill="#fff" ${S}/><path d="M50 26 V86" ${S}/><path d="M18 34 Q30 30 42 36 M18 46 Q30 42 42 48 M58 36 Q70 30 82 34 M58 48 Q70 42 82 46" fill="none" stroke="#9aa6d6" stroke-width="3"/><path d="M10 82 Q32 76 50 86 Q68 76 90 82 V88 Q68 82 50 92 Q32 82 10 88Z" fill="#2f5bd8" ${S}/>`,
+pen:`${sh}<g transform="rotate(35 50 50)"><rect x="40" y="8" width="20" height="60" rx="6" fill="#2f5bd8" ${S}/><rect x="56" y="14" width="6" height="26" rx="3" fill="#ffd23f" ${S}/><path d="M42 68 H58 L50 90Z" fill="#dfe4f5" ${S}/><path d="M50 82 L50 90" ${S}/></g>`,
+pencil:`${sh}<g transform="rotate(35 50 50)"><rect x="40" y="16" width="20" height="54" fill="#ffd23f" ${S}/><rect x="40" y="6" width="20" height="12" rx="4" fill="#ff8fa6" ${S}/><path d="M40 70 H60 L50 92Z" fill="#f3c97a" ${S}/><path d="M46 84 L54 84 L50 92Z" fill="#1b2557"/></g>`,
+ruler:`${sh}<g transform="rotate(-20 50 50)"><rect x="8" y="38" width="84" height="24" rx="4" fill="#ffe14d" ${S}/><path d="M18 38 V48 M28 38 V44 M38 38 V48 M48 38 V44 M58 38 V48 M68 38 V44 M78 38 V48" ${S}/></g>`,
+cow:`${sh}<path d="M24 30 Q10 24 8 34 Q16 40 28 38Z M76 30 Q90 24 92 34 Q84 40 72 38Z" fill="#fff" ${S}/><path d="M34 22 Q30 10 40 12 M66 22 Q70 10 60 12" fill="none" ${S}/><ellipse cx="50" cy="44" rx="26" ry="26" fill="#fff" ${S}/><path d="M30 34 Q38 26 44 36 Q36 44 30 34Z" fill="#1b2557"/><ellipse cx="50" cy="70" rx="22" ry="16" fill="#ff9fb8" ${S}/><circle cx="42" cy="70" r="3.5" fill="#1b2557"/><circle cx="58" cy="70" r="3.5" fill="#1b2557"/><circle cx="40" cy="46" r="4" fill="#1b2557"/><circle cx="60" cy="46" r="4" fill="#1b2557"/>`,
+goat:`${sh}<path d="M36 26 Q26 6 14 14 Q24 16 30 30Z M64 26 Q74 6 86 14 Q76 16 70 30Z" fill="#c9b08a" ${S}/><path d="M28 36 Q12 34 10 42 Q20 46 30 42Z M72 36 Q88 34 90 42 Q80 46 70 42Z" fill="#e8e1d6" ${S}/><path d="M30 30 Q50 18 70 30 Q72 58 56 72 H44 Q28 58 30 30Z" fill="#e8e1d6" ${S}/><path d="M44 72 Q50 94 56 72Z" fill="#c9b08a" ${S}/><circle cx="41" cy="44" r="4" fill="#1b2557"/><circle cx="59" cy="44" r="4" fill="#1b2557"/><path d="M46 60 Q50 64 54 60" fill="none" ${S}/>`,
+hen:`${sh}<path d="M24 50 Q20 84 54 84 Q84 84 82 56 Q80 40 64 44 L60 30 Q58 16 44 20 Q34 24 38 38 Q24 36 24 50Z" fill="#fff" ${S}/><path d="M42 20 Q44 10 50 14 Q54 8 58 16 Q62 14 60 24Z" fill="#ff5a5f" ${S}/><path d="M36 30 L24 34 L36 38Z" fill="#ffb020" ${S}/><path d="M38 38 Q36 46 42 46 Q44 40 40 38Z" fill="#ff5a5f"/><circle cx="46" cy="28" r="3.5" fill="#1b2557"/><path d="M50 58 Q60 70 74 60" fill="none" ${S}/><path d="M46 84 V92 M60 84 V92" ${S}/>`,
+duck:`${sh}<path d="M18 60 Q18 86 50 86 Q82 86 84 60 Q84 50 72 54 L60 56 Q66 44 62 34 Q56 20 42 22 Q28 26 30 42 Q32 52 40 56 Q26 52 18 60Z" fill="#ffd23f" ${S}/><path d="M30 38 L12 40 L28 46Z" fill="#ff8a1f" ${S}/><circle cx="42" cy="34" r="3.5" fill="#1b2557"/><path d="M46 66 Q58 76 72 66" fill="none" ${S}/>`,
+chicken:`${sh}<path d="M60 18 Q86 16 88 42 Q90 64 64 66 Q48 66 44 56 L30 70 Q34 78 26 80 Q20 82 20 76 Q14 76 16 70 Q18 64 24 66 L38 52 Q30 44 34 32 Q40 18 60 18Z" fill="#c9773a" ${S}/><path d="M50 30 Q60 24 72 30" fill="none" stroke="#e9a466" stroke-width="5" stroke-linecap="round"/><path d="M26 66 L20 72 M24 72 L30 68" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+fish:`${sh}<path d="M14 50 Q40 18 72 40 L90 24 Q86 50 90 76 L72 60 Q40 82 14 50Z" fill="#3b9cf0" ${S}/><path d="M42 34 Q50 50 42 66" fill="none" ${S}/><circle cx="28" cy="46" r="4" fill="#1b2557"/><path d="M52 44 Q58 50 52 56 M60 44 Q66 50 60 56" fill="none" stroke="#bfe6ff" stroke-width="3"/>`,
+rice:`${sh}<path d="M20 44 Q20 30 50 26 Q80 30 80 44Z" fill="#fff" ${S}/><circle cx="36" cy="38" r="2" fill="#c5cbe0"/><circle cx="52" cy="34" r="2" fill="#c5cbe0"/><circle cx="64" cy="40" r="2" fill="#c5cbe0"/><path d="M12 46 H88 Q86 82 50 84 Q14 82 12 46Z" fill="#2f5bd8" ${S}/><path d="M20 58 H80" stroke="#fff" stroke-width="4"/><path d="M62 30 L90 10 M66 34 L94 16" stroke="#a9673a" stroke-width="4" stroke-linecap="round"/>`,
+milk:`${sh}<path d="M30 30 L40 14 H60 L70 30Z" fill="#dfe4f5" ${S}/><rect x="30" y="30" width="40" height="58" rx="3" fill="#fff" ${S}/><rect x="40" y="8" width="20" height="8" fill="#2f5bd8" ${S}/><rect x="30" y="50" width="40" height="20" fill="#2f5bd8"/><text x="50" y="65" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#fff">MILK</text><rect x="30" y="30" width="40" height="58" rx="3" fill="none" ${S}/>`,
+van:`${sh}<path d="M8 74 V34 Q8 26 16 26 H66 Q74 26 80 36 L92 54 V74Z" fill="#22a861" ${S}/><path d="M66 32 L76 52 H66Z" fill="#bfe6ff" ${S}/><rect x="16" y="34" width="20" height="16" rx="3" fill="#bfe6ff" ${S}/><rect x="40" y="34" width="20" height="16" rx="3" fill="#bfe6ff" ${S}/><circle cx="26" cy="76" r="10" fill="#1b2557"/><circle cx="74" cy="76" r="10" fill="#1b2557"/><circle cx="26" cy="76" r="4" fill="#dfe4f5"/><circle cx="74" cy="76" r="4" fill="#dfe4f5"/>`,
+house:`${sh}<path d="M8 48 L50 12 L92 48Z" fill="#ff5a5f" ${S}/><rect x="18" y="46" width="64" height="42" fill="#fff1c9" ${S}/><rect x="42" y="62" width="16" height="26" rx="2" fill="#a9673a" ${S}/><rect x="24" y="56" width="12" height="12" fill="#bfe6ff" ${S}/><rect x="64" y="56" width="12" height="12" fill="#bfe6ff" ${S}/><rect x="66" y="18" width="10" height="16" fill="#a9673a" ${S}/>`,
+school:`${sh}<rect x="10" y="40" width="80" height="48" fill="#ffe14d" ${S}/><path d="M6 42 L50 22 L94 42Z" fill="#2f5bd8" ${S}/><path d="M50 22 V4" ${S}/><path d="M50 4 H66 L62 9 L66 14 H50Z" fill="#ff5a5f" ${S}/><circle cx="50" cy="34" r="5" fill="#fff" ${S}/><rect x="42" y="62" width="16" height="26" fill="#a9673a" ${S}/><rect x="16" y="50" width="12" height="12" fill="#bfe6ff" ${S}/><rect x="72" y="50" width="12" height="12" fill="#bfe6ff" ${S}/><rect x="16" y="70" width="12" height="12" fill="#bfe6ff" ${S}/><rect x="72" y="70" width="12" height="12" fill="#bfe6ff" ${S}/>`,
+bus:`${sh}<rect x="6" y="22" width="88" height="54" rx="10" fill="#ffb020" ${S}/><path d="M6 60 H94" stroke="#1b2557" stroke-width="3"/><rect x="14" y="30" width="16" height="18" rx="3" fill="#bfe6ff" ${S}/><rect x="34" y="30" width="16" height="18" rx="3" fill="#bfe6ff" ${S}/><rect x="54" y="30" width="16" height="18" rx="3" fill="#bfe6ff" ${S}/><rect x="74" y="30" width="14" height="26" rx="3" fill="#bfe6ff" ${S}/><circle cx="26" cy="78" r="9" fill="#1b2557"/><circle cx="74" cy="78" r="9" fill="#1b2557"/><circle cx="26" cy="78" r="3.5" fill="#dfe4f5"/><circle cx="74" cy="78" r="3.5" fill="#dfe4f5"/>`
+};
+const svg=k=>`<svg viewBox="0 0 100 100" role="img" aria-label="${k}">${P[k]}</svg>`;
+
+// [unit, word, nghĩa, câu nghe]
+const W=[
+[1,'cake','bánh kem','I like cake.'],[1,'balloon','bóng bay','It\'s a red balloon.'],[1,'candle','cây nến','I can see a candle.'],[1,'pizza','bánh pi-da','I like pizza.'],
+[2,'kite','con diều','It\'s a kite.'],[2,'bike','xe đạp','This is my bike.'],[2,'kitten','mèo con','I can see a kitten.'],[2,'ball','quả bóng','It\'s a ball.'],
+[3,'sea','biển','Look at the sea!'],[3,'sand','cát','I can see the sand.'],[3,'sun','mặt trời','Look at the sun!'],[3,'boat','con thuyền','It\'s a boat.'],
+[4,'river','con sông','I can see a river.'],[4,'rainbow','cầu vồng','Look at the rainbow!'],[4,'road','con đường','It\'s a long road.'],[4,'tree','cái cây','I can see a tree.'],
+[5,'book','quyển sách','Open your book.'],[5,'pen','bút mực','It\'s a pen.'],[5,'pencil','bút chì','This is my pencil.'],[5,'ruler','thước kẻ','Show me your ruler.'],
+[6,'cow','con bò','It\'s a cow.'],[6,'goat','con dê','It\'s a goat.'],[6,'hen','gà mái','I can see a hen.'],[6,'duck','con vịt','I can see a duck.'],
+[7,'chicken','thịt gà','I like chicken.'],[7,'fish','cá','I like fish.'],[7,'rice','cơm','I like rice.'],[7,'milk','sữa','I like milk.'],
+[8,'van','xe tải nhỏ','I can see a van.'],[8,'house','ngôi nhà','This is my house.'],[8,'school','trường học','This is my school.'],[8,'bus','xe buýt','It\'s a bus.']
+].map(([u,w,vi,s])=>({u,w,vi,s}));
+
+const GAMES=[
+{id:'listen',name:'Nghe và chọn tranh',tip:'Nghe hết câu rồi mới chọn',icon:'kitten'},
+{id:'look',name:'Nhìn tranh chọn từ',tip:'Đọc kỹ từng chữ cái',icon:'kite'},
+{id:'letter',name:'Điền chữ cái thiếu',tip:'Đánh vần lại cả từ',icon:'pencil'},
+{id:'detect',name:'Thám tử tìm lỗi sai',tip:'Tìm từ bị viết sai',icon:'book'},
+{id:'mix',name:'Thử thách 10 câu',tip:'Trộn cả 4 trò, giống bài kiểm tra',icon:'sun'}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>W.filter(x=>st.scope==='mid'?x.u<=4:true);
+const others=(x,n)=>shuf(pool().filter(y=>y.w!==x.w)).slice(0,n);
+
+let st={scope:'end',hist:[]};
+let run=null;
+
+const KEY='heomap-ta2-hk1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({scope:st.scope,hist:st.hist.slice(-20)}))}catch(e){}};
+
+const speak=t=>{try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;const v=s.getVoices().find(v=>/^en(-|_)(US|GB)/i.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){}};
+
+// lỗi chính tả kiểu "ẩu": thiếu 1 chữ hoặc đảo 2 chữ cạnh nhau
+const typo=w=>{
+ const opts=[];
+ for(let i=1;i<w.length;i++){if(w[i]!==w[i-1])opts.push(w.slice(0,i-1)+w[i]+w[i-1]+w.slice(i+1))}
+ for(let i=1;i<w.length;i++){const t=w.slice(0,i)+w.slice(i+1);if(t.length>=2)opts.push(t)}
+ const ok=opts.filter(t=>t!==w&&!W.some(x=>x.w===t));
+ return ok[Math.floor(Math.random()*ok.length)]||w.slice(0,-1);
+};
+
+const VOW='aeiou';
+const makeQ=(type,x)=>{
+ if(type==='listen'){const ch=shuf([x,...others(x,3)]);return{type,x,ch:ch.map(c=>c.w),ans:x.w}}
+ if(type==='look'){const ch=shuf([x,...others(x,3)]);return{type,x,ch:ch.map(c=>c.w),ans:x.w}}
+ if(type==='letter'){
+  const idx=[...x.w].map((c,i)=>i).filter(i=>VOW.includes(x.w[i]));
+  const i=idx.length?idx[Math.floor(Math.random()*idx.length)]:1;
+  const L=x.w[i];
+  const wrong=shuf('aeiouybkrlnt'.split('').filter(c=>c!==L)).slice(0,2);
+  return{type,x,i,ch:shuf([L,...wrong]),ans:L};
+ }
+ const set=shuf([x,...others(x,2)]);const bad=typo(x.w);
+ return{type:'detect',x,ch:shuf(set.map(y=>y===x?bad:y.w)),ans:bad};
+};
+
+const start=(g)=>{
+ const words=shuf(pool());
+ const types=g==='mix'?['listen','look','letter','detect']:[g];
+ const qs=[];for(let i=0;i<10;i++){qs.push(makeQ(types[i%types.length],words[i%words.length]))}
+ if(g==='mix')qs.sort(()=>0);
+ run={g,qs,i:0,res:[],pick:null,done:false,careless:0};
+ $('menu').classList.add('hide');$('end').classList.add('hide');$('play').classList.remove('hide');
+ show();
+};
+
+const show=()=>{
+ const q=run.qs[run.i];run.pick=null;run.done=false;
+ $('count').textContent=`Câu ${run.i+1}/10`;
+ $('dots').innerHTML=run.qs.map((_,k)=>`<i class="${k<run.i?(run.res[k]?'ok':'no'):k===run.i?'now':''}"></i>`).join('');
+ $('fb').textContent='';$('go').disabled=true;$('go').classList.remove('hide');$('next').classList.add('hide');
+ const p=$('prompt'),c=$('choices');
+ if(q.type==='listen'){
+  p.innerHTML=`<h2>Nghe và chọn tranh đúng</h2><button type="button" class="say" id="say"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-4px"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Nghe câu</button><details class="parent"><summary>Máy không đọc? Ba mẹ bấm xem câu để đọc cho con</summary><b>${esc(q.x.s)}</b></details>`;
+  c.className='choices pics';c.innerHTML=q.ch.map(w=>`<button type="button" data-v="${esc(w)}" aria-label="tranh ${esc(w)}">${svg(w)}</button>`).join('');
+  $('say').onclick=()=>speak(q.x.s);
+ } else if(q.type==='look'){
+  p.innerHTML=`<h2>Đây là gì?</h2><div class="pic">${svg(q.x.w)}</div>`;
+  c.className='choices txt';c.innerHTML=q.ch.map(w=>`<button type="button" data-v="${esc(w)}">${esc(w)}</button>`).join('');
+ } else if(q.type==='letter'){
+  const shown=[...q.x.w].map((ch,k)=>k===q.i?'<b>_</b>':esc(ch)).join('');
+  p.innerHTML=`<h2>Điền chữ cái còn thiếu</h2><div class="pic">${svg(q.x.w)}</div><div class="word" id="wd">${shown}</div>`;
+  c.className='choices letters';c.innerHTML=q.ch.map(l=>`<button type="button" data-v="${esc(l)}">${esc(l)}</button>`).join('');
+ } else {
+  p.innerHTML=`<h2>Thám tử ơi, từ nào viết sai?</h2><p class="parent">Có 1 từ bị thiếu chữ hoặc đảo chữ. Con chỉ ra nhé.</p>`;
+  c.className='choices txt';c.style.gridTemplateColumns='1fr';
+  c.innerHTML=q.ch.map(w=>`<button type="button" data-v="${esc(w)}">${esc(w)}</button>`).join('');
+ }
+ if(q.type!=='detect')c.style.gridTemplateColumns='';
+};
+
+$('choices').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!run||run.done)return;
+ run.pick=b.dataset.v;
+ for(const x of $('choices').children)x.classList.toggle('sel',x===b);
+ const q=run.qs[run.i];
+ if(q.type==='letter'){const wd=$('wd');if(wd)wd.innerHTML=[...q.x.w].map((ch,k)=>k===q.i?`<b>${esc(run.pick)}</b>`:esc(ch)).join('')}
+ $('go').disabled=false;
+ $('fb').textContent='Con đọc lại một lần nữa rồi bấm Chốt nhé!';
+});
+
+$('go').onclick=()=>{
+ if(!run||run.pick==null)return;
+ const q=run.qs[run.i];run.done=true;
+ const ok=run.pick===q.ans;run.res.push(ok);
+ for(const x of $('choices').children){x.classList.remove('sel');if(x.dataset.v===q.ans)x.classList.add('right');else if(x.dataset.v===run.pick)x.classList.add('wrong');x.disabled=true}
+ let msg;
+ if(q.type==='detect')msg=ok?`Giỏi quá! "${q.ans}" sai, đúng là "${q.x.w}".`:`Từ sai là "${q.ans}", viết đúng là "${q.x.w}".`;
+ else if(q.type==='letter')msg=ok?`Đúng rồi! ${q.x.w.split('').join(' – ')}`:`Chưa đúng. Đánh vần lại: ${q.x.w.split('').join(' – ')}`;
+ else msg=ok?`Đúng rồi! ${q.x.w} là ${q.x.vi}.`:`Chưa đúng. Đáp án là ${q.x.w} (${q.x.vi}).`;
+ $('fb').textContent=msg;$('fb').style.color=ok?'var(--ok)':'var(--accent)';
+ speak(q.type==='listen'?q.x.s:q.x.w);
+ $('go').classList.add('hide');$('next').classList.remove('hide');
+ $('next').textContent=run.i===9?'Xem kết quả →':'Câu tiếp theo →';
+ $('next').focus();
+};
+
+$('next').onclick=()=>{if(!run)return;if(run.i<9){run.i++;show()}else finish()};
+$('quit').onclick=()=>{run=null;try{speechSynthesis.cancel()}catch(e){};menu()};
+
+const star=on=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L62 36 L94 38 L69 58 L78 90 L50 72 L22 90 L31 58 L6 38 L38 36Z" fill="${on?'#ffd23f':'none'}" stroke="#1b2557" stroke-width="5" stroke-linejoin="round"/></svg>`;
+
+const finish=()=>{
+ const n=run.res.filter(Boolean).length;
+ const s=n===10?3:n>=8?2:n>=5?1:0;
+ const miss=[...new Set(run.qs.filter((q,k)=>!run.res[k]).map(q=>q.x.w))];
+ const g=GAMES.find(x=>x.id===run.g);
+ const d=new Date();const day=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+ st.hist.push({d:day,g:g.name,sc:st.scope==='mid'?'Giữa kỳ':'Cuối kỳ',n,miss});save();
+ const msg=n===10?'Đúng hết! Con đã kiểm tra lại rất cẩn thận.':n>=8?'Rất tốt! Ôn thêm mấy từ dưới đây là đúng hết.':'Con chơi lại một lượt nữa, nhớ nghe và đọc kỹ trước khi chốt nhé!';
+ $('play').classList.add('hide');
+ const e=$('end');e.classList.remove('hide');
+ e.innerHTML=`<h2>${esc(g.name)}</h2><div class="stars">${[0,1,2].map(k=>star(k<s)).join('')}</div><div class="big" style="font-size:52px">${n}/10</div><p>${msg}</p>${miss.length?`<p class="label">Từ cần ôn lại</p><div class="miss">${miss.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}<div class="row" style="justify-content:center"><button type="button" id="again" class="say">Chơi lại</button><button type="button" id="home">Về menu</button></div>`;
+ $('again').onclick=()=>start(run.g);$('home').onclick=()=>{run=null;menu()};
+};
+
+const menu=()=>{
+ $('play').classList.add('hide');$('end').classList.add('hide');$('menu').classList.remove('hide');
+ for(const b of $('scope').children)b.setAttribute('aria-pressed',b.dataset.s===st.scope);
+ $('games').innerHTML=GAMES.map(g=>`<button type="button" id="g-${g.id}" data-g="${g.id}" class="${g.id==='mix'?'all':''}">${svg(g.icon)}<span>${g.name}</span><small>${g.tip}</small></button>`).join('');
+ const h=st.hist.slice(-6).reverse();
+ $('hist').innerHTML=h.length?`<p class="label">Các lượt gần đây (ba mẹ xem)</p><table><thead><tr><th>Ngày</th><th>Trò</th><th>Phần</th><th>Đúng</th><th>Từ sai</th></tr></thead><tbody>${h.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.g)}</td><td>${esc(r.sc)}</td><td>${esc(r.n)}/10</td><td>${esc((r.miss||[]).join(', ')||'–')}</td></tr>`).join('')}</tbody></table>`:'';
+};
+
+$('scope').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.scope=b.dataset.s;save();menu()});
+$('games').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(b.dataset.g)});
+
+const boot=d=>{const s=d&&d.scope?d:load();if(s){st.scope=s.scope==='mid'?'mid':'end';st.hist=Array.isArray(s.hist)?s.hist:[]}menu()};
+window.claude?.hot?.snapshot?.(()=>({scope:st.scope,hist:st.hist}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
