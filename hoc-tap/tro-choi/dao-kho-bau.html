@@ -1,0 +1,362 @@
+<title>Đảo Kho Báu</title>
+<meta name="claude:search" content="Trò chơi ôn tập Toán lớp 2 học kỳ I dạng phiêu lưu trên biển: thuyền trưởng heo đi qua 6 hòn đảo, mỗi đảo là một loạt câu hỏi cộng trừ, kg và lít, hình học, bài toán có lời văn, xem đồng hồ và lịch. Bé bấm chọn đáp án hoặc nhập số bằng bàn phím lớn, phải bấm nút soát lại trước khi kiểm tra, rồi đánh trùm cuối bạch tuộc để mở rương kho báu. Giống một game học toán cho trẻ em với bản đồ đảo, ngôi sao và mảnh bản đồ.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea1:light-dark(#1aa6c4,#0b3550);--sea2:light-dark(#7fdcea,#123f5e);
+--sand:light-dark(#f7d98b,#c9a95b);--leaf:light-dark(#2f9e5b,#2a7a4b);
+--card:light-dark(#fffdf6,#14283a);--ink:light-dark(#11314a,#eaf4fb);--soft:light-dark(#5a7387,#a9c1d3);
+--coral:light-dark(#ff6b4a,#ff8466);--ok:light-dark(#1f9d55,#3ccf7d);--bad:light-dark(#d9362b,#ff6b5e);
+--line:light-dark(#e6dcc0,#2a4a63);--btn:light-dark(#fff,#1d3a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--sea2)}html,body{min-height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--sea1),var(--sea2));background-attachment:fixed;color:var(--ink);font:500 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding-block:16px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:4px 0 2px;color:#fff;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.sub{color:#eafaff;margin:0 0 12px}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:8px 16px;background:var(--btn);box-shadow:0 4px 0 var(--line)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.big{background:var(--coral);color:#fff;font-weight:800;font-size:20px;box-shadow:0 5px 0 #b8432c}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.pill{background:rgba(255,255,255,.9);color:#11314a;border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px}
+#map svg{width:100%;height:auto;display:block}
+.isl{cursor:pointer}.isl:focus{outline:none}.isl:focus-visible ellipse.s{stroke:var(--coral);stroke-width:5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:700;color:var(--soft)}
+.q{font-size:clamp(20px,5vw,24px);font-weight:700;line-height:1.35;margin:4px 0 12px;white-space:pre-line}
+.vis{display:flex;justify-content:center;margin:6px 0 14px;overflow-x:auto}
+.vt{font:700 34px/1.15 ui-monospace,"DejaVu Sans Mono",monospace;white-space:pre;background:light-dark(#fff6dc,#0f2233);border-radius:14px;padding:10px 22px;border:2px dashed var(--line)}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.ch button{font-size:20px;font-weight:700;min-height:58px}
+.ch button.sel{background:#ffe08a;color:#11314a;box-shadow:0 4px 0 #d1a93b}
+.ans{display:flex;align-items:center;justify-content:center;gap:8px;font-size:34px;font-weight:800;margin-bottom:10px}
+.ans b{min-width:110px;text-align:center;border-radius:14px;border:3px solid var(--line);background:light-dark(#fff,#0f2233);padding:0 12px;min-height:56px}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto}
+.kp button{font-size:24px;font-weight:800;min-height:54px;padding:4px}
+.chk{margin-top:14px;display:grid;gap:10px}
+.soat{border:3px dashed var(--soft);background:transparent;box-shadow:none;font-weight:700}
+.soat.on{border:3px solid var(--ok);background:light-dark(#e3f8ec,#173b2a);color:var(--ok)}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;font-weight:700}
+.fb.ok{background:light-dark(#e3f8ec,#173b2a);color:var(--ok)}.fb.no{background:light-dark(#ffe9e5,#3b1c1a);color:var(--bad)}
+.fb p{margin:4px 0;color:var(--ink);font-weight:600}
+.letters{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.letters span{width:38px;height:44px;border-radius:10px;background:light-dark(#fff1c9,#2a3a1c);display:grid;place-items:center;font-weight:800;font-size:24px;border:2px solid var(--line)}
+.letters span.gap{background:none;border:0;width:14px}
+.bingo{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:0 0 12px}
+.bingo span{height:52px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:22px;background:light-dark(#eef7fb,#0f2233);border:2px solid var(--line)}
+.bingo span.hit{background:#ffd24d;color:#11314a;text-decoration:line-through;text-decoration-thickness:3px}
+.cal{border-collapse:collapse;font-weight:700;font-size:16px}.cal td,.cal th{width:40px;height:34px;text-align:center;border:1px solid var(--line)}.cal th{background:light-dark(#dff3f8,#18384f)}
+.hp{height:22px;border-radius:99px;background:light-dark(#ffe2dc,#3b1c1a);overflow:hidden;margin:6px 0 12px;border:2px solid var(--line)}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#b23ad6,#ff5fa2);transition:width .4s}
+.center{text-align:center}
+.stars{font-size:44px;letter-spacing:4px;color:#ffc531;text-shadow:0 3px 0 #c98f00}
+table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.tw{overflow-x:auto}
+.note{color:var(--soft);font-size:15px}
+.intro{background:light-dark(#fff6dc,#1c3346);border-radius:16px;padding:12px 14px;margin:8px 0 14px}
+.confirm{margin-top:10px;padding:12px;border-radius:14px;background:light-dark(#ffe9e5,#3b1c1a)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+</style>
+
+<div class="wrap">
+  <h1>Đảo Kho Báu</h1>
+  <p class="sub">Thuyền trưởng Heo Mập ôn Toán học kỳ I – nhớ: <b>Đọc đề – Làm – Soát lại</b>!</p>
+
+  <section id="map">
+    <div class="stat" id="stat"></div>
+    <div class="card" style="padding:8px;background:linear-gradient(180deg,#3cc4dc,#1a8fb3)">
+      <svg id="mapsvg" viewBox="0 0 360 540" role="img" aria-label="Bản đồ 6 hòn đảo và hang trùm cuối"></svg>
+    </div>
+    <div class="row" style="margin-top:14px;justify-content:space-between">
+      <span class="pill">Chạm vào một hòn đảo để chơi</span>
+      <button id="parentBtn">Góc phụ huynh</button>
+    </div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="card" id="playCard"></div>
+  </section>
+
+  <section id="parent" hidden>
+    <div class="card" id="parentCard"></div>
+  </section>
+</div>
+
+<script>
+{
+const K='heo-map-dao-kho-bau-v1';
+const M=(q,ch,a,o={})=>({t:'mc',q,ch,a,...o});
+const N=(q,a,o={})=>({t:'num',q,a,...o});
+const pad=n=>String(n).padStart(3,' ');
+const V=(a,op,b)=>`<div class="vt">${pad(a)}\n${op}${pad(b).slice(1)}\n────</div>`;
+const sub=(a,b)=>({v:V(a,'−',b),s:`Soát: lấy kết quả cộng ${b} – có ra ${a} không?`});
+const add=(a,b)=>({v:V(a,'+',b),s:'Soát: đã cộng số nhớ 1 vào hàng chục chưa?'});
+const ss=(a,b)=>({s:`Soát: lấy kết quả cộng ${b} – có ra ${a} không?`});
+
+function clock(h,m){
+  const ha=((h%12)+m/60)*30*Math.PI/180, ma=m*6*Math.PI/180, c=90;
+  let nums='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;nums+=`<text x="${c+68*Math.sin(a)}" y="${c-68*Math.cos(a)+7}" text-anchor="middle" font-size="19" font-weight="800" fill="#11314a">${i}</text>`}
+  return `<svg width="180" height="180" viewBox="0 0 180 180" aria-label="Đồng hồ"><circle cx="90" cy="92" r="86" fill="#0b4d66" opacity=".25"/><circle cx="90" cy="90" r="84" fill="#fff" stroke="#ff6b4a" stroke-width="7"/>${nums}
+  <line x1="90" y1="90" x2="${c+44*Math.sin(ha)}" y2="${c-44*Math.cos(ha)}" stroke="#11314a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="90" y1="90" x2="${c+66*Math.sin(ma)}" y2="${c-66*Math.cos(ma)}" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="90" r="7" fill="#11314a"/></svg>`}
+function cal(){
+  let h='<table class="cal"><caption style="font-weight:800;padding-bottom:4px">Tháng 12 năm 2026</caption><tr>'+['T2','T3','T4','T5','T6','T7','CN'].map(d=>`<th>${d}</th>`).join('')+'</tr><tr><td></td>';
+  let col=1;for(let d=1;d<=31;d++){h+=`<td${col==6?' style="color:#d9362b"':''}>${d}</td>`;col++;if(col==7&&d<31){h+='</tr><tr>';col=0}}
+  return '<div class="tw">'+h+'</tr></table></div>'}
+const zig=`<svg width="290" height="130" viewBox="0 0 290 130" aria-label="Đường gấp khúc ABCD"><polyline points="20,100 95,30 180,105 270,35" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linejoin="round"/>
+${[[20,100,'A'],[95,30,'B'],[180,105,'C'],[270,35,'D']].map(([x,y,l])=>`<circle cx="${x}" cy="${y}" r="6" fill="#11314a"/><text x="${x}" y="${y<60?y-12:y+24}" text-anchor="middle" font-weight="800" font-size="18" fill="currentColor">${l}</text>`).join('')}
+<text x="40" y="58" font-size="16" font-weight="700" fill="currentColor">3 cm</text><text x="148" y="58" font-size="16" font-weight="700" fill="currentColor">5 cm</text><text x="232" y="92" font-size="16" font-weight="700" fill="currentColor">4 cm</text></svg>`;
+const line3=`<svg width="280" height="70" viewBox="0 0 280 70" aria-label="Ba điểm trên một đường thẳng"><line x1="10" y1="40" x2="270" y2="40" stroke="#1aa6c4" stroke-width="4"/>${[[50,'A'],[140,'B'],[230,'C']].map(([x,l])=>`<circle cx="${x}" cy="40" r="7" fill="#11314a"/><text x="${x}" y="24" text-anchor="middle" font-weight="800" font-size="18" fill="currentColor">${l}</text>`).join('')}</svg>`;
+const scale=`<svg width="260" height="150" viewBox="0 0 260 150" aria-label="Cân đĩa thăng bằng"><rect x="122" y="40" width="16" height="95" rx="4" fill="#8a5a2b"/><rect x="80" y="130" width="100" height="14" rx="6" fill="#8a5a2b"/><rect x="25" y="36" width="210" height="10" rx="5" fill="#5b3a1a"/>
+<path d="M20 78h80l-10 16H30z" fill="#c9a95b"/><path d="M160 78h80l-10 16h-50z" fill="#c9a95b"/><line x1="35" y1="44" x2="40" y2="78" stroke="#5b3a1a" stroke-width="2"/><line x1="85" y1="44" x2="80" y2="78" stroke="#5b3a1a" stroke-width="2"/><line x1="175" y1="44" x2="180" y2="78" stroke="#5b3a1a" stroke-width="2"/><line x1="225" y1="44" x2="220" y2="78" stroke="#5b3a1a" stroke-width="2"/>
+<ellipse cx="60" cy="62" rx="30" ry="20" fill="#5fbf4a"/><path d="M38 56q22 -14 44 0" stroke="#2f7a2a" stroke-width="3" fill="none"/><text x="60" y="30" text-anchor="middle" font-weight="800" font-size="15" fill="currentColor">quả dưa</text>
+<rect x="166" y="50" width="34" height="28" rx="5" fill="#555"/><text x="183" y="69" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">2 kg</text><rect x="206" y="58" width="26" height="20" rx="4" fill="#777"/><text x="219" y="72" text-anchor="middle" fill="#fff" font-weight="800" font-size="11">1 kg</text></svg>`;
+
+const ISL=[
+ {id:1,name:'Đảo Số Học',date:'Thứ 3, 22/12',intro:'Số đến 100, số liền trước – liền sau, cộng trừ qua 10. Có một mật thư bí mật!',msg:'SOÁT LẠI',qs:[
+  M('Số liền sau của 59 là số nào?',['50','60'],'60',{why:'Liền sau = thêm 1: 59 + 1 = 60.'}),
+  M('Số liền trước của 40 là số nào?',['39','41'],'39',{why:'Liền trước = bớt 1: 40 − 1 = 39.'}),
+  M('Số nào lớn hơn?',['45','54'],'54',{why:'54 có 5 chục, 45 chỉ có 4 chục.'}),
+  M('So sánh 38 và 30 + 8:',['Bằng nhau','38 lớn hơn'],'Bằng nhau',{why:'30 + 8 = 38.'}),
+  M('Số "bảy mươi tư" viết là:',['74','47'],'74'),
+  M('Số bé nhất trong 37, 73, 29, 92 là:',['37','73','29','92'],'29'),
+  M('25 + 14 = 39. Số 39 gọi là:',['Số hạng','Tổng'],'Tổng'),
+  M('58 − 23 = 35. Số 58 gọi là:',['Số bị trừ','Hiệu'],'Số bị trừ'),
+  M('85, 86, ?, 88. Số còn thiếu là:',['87','89'],'87'),
+  N('8 + 5 = ?',13,{s:'Soát: 8 bù 2 cho đủ 10, còn lại mấy?',why:'8 + 2 = 10, thêm 3 nữa là 13.'}),
+  N('14 − 6 = ?',8,ss(14,6)),
+  N('🔐 Mật thư – chữ số 1:\n9 + 4 = ?',13,{L:0}),N('🔐 Mật thư – chữ số 2:\n15 − 7 = ?',8,{L:1,...ss(15,7)}),N('🔐 Mật thư – chữ số 3:\n6 + 5 = ?',11,{L:2}),N('🔐 Mật thư – chữ số 4:\n12 − 9 = ?',3,{L:3,...ss(12,9)}),
+  N('🔐 Mật thư – chữ số 5:\n8 + 8 = ?',16,{L:4}),N('🔐 Mật thư – chữ số 6:\n7 + 4 = ?',11,{L:5}),N('🔐 Mật thư – chữ số 7:\n13 − 7 = ?',6,{L:6,...ss(13,7)}),
+  M('🔍 Thám tử: Bạn Thỏ viết 9 + 6 = 14.\nĐúng hay sai?',['Đúng','Sai'],'Sai',{why:'9 + 6 = 15.'}),N('Sửa lại giúp bạn Thỏ: 9 + 6 = ?',15),
+  M('🔍 Thám tử: Bạn Thỏ viết 16 − 9 = 7.\nĐúng hay sai?',['Đúng','Sai'],'Đúng'),
+  M('🔍 Thám tử: Bạn Thỏ viết 11 − 3 = 9.\nĐúng hay sai?',['Đúng','Sai'],'Sai',{why:'11 − 3 = 8. Soát: 8 + 3 = 11.'}),N('Sửa lại: 11 − 3 = ?',8,ss(11,3))]},
+ {id:2,name:'Đảo Cột Thẳng',date:'Thứ 6, 25/12',intro:'Đặt tính thẳng cột, tính từ phải sang trái, nhớ 1 thì gạch chân. Gạch hết bảng Bingo!',bingo:[52,87,34,73,45,93,36,83,35],qs:[
+  N('Đặt tính rồi tính:',83,{...add(36,47),B:1}),N('Đặt tính rồi tính:',87,{...add(58,29),B:1}),N('Đặt tính rồi tính:',93,{...add(74,19),B:1}),N('Đặt tính rồi tính:',73,{...add(27,46),B:1}),
+  N('Đặt tính rồi tính:',35,{...sub(63,28),B:1}),N('Đặt tính rồi tính:',34,{...sub(81,47),B:1}),N('Đặt tính rồi tính:',45,{...sub(70,25),B:1}),N('Đặt tính rồi tính:',36,{...sub(94,58),B:1}),
+  N('Đặt tính rồi tính:',52,{...add(47,5),B:1}),
+  N('36 + 8 = ?',44),N('42 − 7 = ?',35,ss(42,7)),N('60 − 4 = ?',56,ss(60,4)),
+  M('🔍 Thám tử: Bạn Gấu tính 46 + 37 = 73.\nĐúng hay sai?',['Đúng','Sai'],'Sai',{why:'Bạn Gấu quên nhớ 1 sang hàng chục.'}),N('Tính lại giúp bạn Gấu:',83,add(46,37)),
+  M('🔍 Thám tử: Bạn Gấu tính 52 − 26 = 34.\nĐúng hay sai?',['Đúng','Sai'],'Sai',{why:'Bạn Gấu lấy 6 − 2 (trừ ngược). 2 không trừ được 6 thì lấy 12 − 6 = 6, nhớ 1.'}),N('Tính lại giúp bạn Gấu:',26,sub(52,26)),
+  M('🔍 Thám tử: Bạn Gấu tính 75 − 28 = 47.\nĐúng hay sai?',['Đúng','Sai'],'Đúng',{why:'Soát: 47 + 28 = 75.'}),
+  N('🔐 Mở khóa rương nhỏ:\n4☐ + 25 = 72\nChữ số trong ô là?',7,{why:'47 + 25 = 72.'})]},
+ {id:3,name:'Đảo Chợ Cá',date:'Chủ nhật, 27/12',intro:'kg dùng để cân nặng nhẹ, l (lít) để đong nước, sữa, dầu. Nhớ viết đơn vị! Nhiệm vụ ngoài đời: cùng bố mẹ đọc nhãn bao gạo, chai nước trong bếp.',msg:'GIỎI',qs:[
+  M('Bao gạo nặng 10 …',['kg','l'],'kg'),M('Can nước chứa 5 …',['kg','l'],'l'),M('Quả dưa hấu nặng 3 …',['kg','l'],'kg'),M('Xô nước chứa 8 …',['kg','l'],'l'),
+  N('🔐 Mật thư của người bán cá – chữ 1:\n15 kg + 8 kg = ?',23,{u:'kg',L:0}),N('🔐 Chữ 2:\n32 l − 7 l = ?',25,{u:'l',L:1,...ss(32,7)}),N('🔐 Chữ 3:\n45 kg − 18 kg = ?',27,{u:'kg',L:2,...ss(45,18)}),N('🔐 Chữ 4:\n33 l − 8 l = ?',25,{u:'l',L:3,...ss(33,8)}),
+  N('Cân thăng bằng. Quả dưa nặng bao nhiêu?',3,{u:'kg',v:scale,why:'2 kg + 1 kg = 3 kg.'}),
+  M('Quả bí nặng 4 kg, quả dưa nặng 6 kg.\nQuả nào nặng hơn?',['Quả bí','Quả dưa'],'Quả dưa'),N('Quả dưa nặng hơn quả bí mấy ki-lô-gam?',2,{u:'kg',why:'6 − 4 = 2 (kg).'}),
+  M('🔍 Thám tử: Bạn Mèo ghi 9 l + 6 l = 15 kg.\nSai ở đâu?',['Không sai','Sai đơn vị','Sai kết quả'],'Sai đơn vị',{why:'Cộng lít thì kết quả là lít: 15 l.'}),
+  M('🔍 Thám tử: Bạn Mèo ghi 14 kg − 6 kg = 9 kg.\nSai ở đâu?',['Không sai','Sai đơn vị','Sai kết quả'],'Sai kết quả'),N('Tính lại: 14 kg − 6 kg = ?',8,{u:'kg',...ss(14,6)}),
+  N('Thùng có 20 l nước. Mẹ dùng 7 l để nấu ăn.\nThùng còn lại bao nhiêu lít nước?',13,{u:'l',...ss(20,7)})]},
+ {id:4,name:'Đảo Hình Học',date:'Thứ 3, 29/12',intro:'Đường thẳng, đường cong, ba điểm thẳng hàng, đường gấp khúc, hình tứ giác. Nhiệm vụ ngoài đời: tìm 3 đồ vật hình tứ giác trong nhà và kể cho bố mẹ nghe.',qs:[
+  M('Hình tứ giác có mấy cạnh?',['3','4','5'],'4'),M('Hình tứ giác có mấy đỉnh?',['3','4','5'],'4'),
+  M('Cái nào giống đường cong?',['Mép thước kẻ','Cầu vồng'],'Cầu vồng'),M('Cái nào giống đường thẳng?',['Mép thước kẻ','Vành cái đĩa'],'Mép thước kẻ'),
+  M('Đường gấp khúc ABCD có mấy đoạn thẳng?',['2','3','4'],'3',{v:zig,why:'AB, BC, CD: 3 đoạn.'}),N('Đường gấp khúc ABCD dài bao nhiêu?',12,{u:'cm',v:zig,s:'Soát: đã cộng đủ cả 3 đoạn chưa?',why:'3 + 5 + 4 = 12 (cm).'}),
+  N('Đường gấp khúc MNPQ có MN = 12 cm, NP = 9 cm, PQ = 15 cm.\nDài bao nhiêu?',36,{u:'cm',s:'Soát: đã cộng đủ cả 3 đoạn chưa?',why:'12 + 9 + 15 = 36 (cm).'}),
+  N('⭐ Thử thách: đường gấp khúc có 3 đoạn, mỗi đoạn dài 5 cm. Dài bao nhiêu?',15,{u:'cm',why:'5 + 5 + 5 = 15 (cm).'}),
+  M('Ba điểm A, B, C cùng nằm trên một đường thẳng. Ba điểm đó là:',['Thẳng hàng','Không thẳng hàng'],'Thẳng hàng',{v:line3}),
+  M('Ba đỉnh của một hình tam giác là ba điểm thẳng hàng.\nĐúng hay sai?',['Đúng','Sai'],'Sai',{why:'Ba đỉnh tam giác không cùng nằm trên một đường thẳng.'}),
+  M('🔍 Thám tử: Bạn Cáo tính đường gấp khúc 4 cm, 6 cm, 7 cm:\n4 + 6 + 7 = 16 cm. Đúng hay sai?',['Đúng','Sai'],'Sai'),N('Tính lại giúp bạn Cáo: 4 + 6 + 7 = ?',17,{u:'cm'}),
+  M('🔍 Thám tử: Bạn Cáo nói "Hình tứ giác có 3 đỉnh".\nĐúng hay sai?',['Đúng','Sai'],'Sai',{why:'Hình tứ giác có 4 đỉnh.'})]},
+ {id:5,name:'Làng Lời Văn',date:'Thứ 6, 1/1 (tùy gia đình)',intro:'Bạch Tuộc nhốt 5 dân làng! Đọc kỹ đề, gạch chân câu hỏi, rồi chọn CỘNG hay TRỪ trước khi tính.',qs:[
+  M('Dân làng 1: Trên cây có 34 con chim. Có thêm 18 con bay đến. Hỏi trên cây có tất cả bao nhiêu con chim?\nCon làm phép gì?',['Cộng','Trừ'],'Cộng',{why:'"Có thêm" → cộng.'}),N('34 + 18 = ?',52,{u:'con chim'}),
+  M('Dân làng 2: Rổ có 45 quả cam. Mẹ lấy ra 17 quả. Hỏi rổ còn lại bao nhiêu quả cam?\nCon làm phép gì?',['Cộng','Trừ'],'Trừ',{why:'"Lấy ra", "còn lại" → trừ.'}),N('45 − 17 = ?',28,{u:'quả cam',...ss(45,17)}),
+  M('Dân làng 3: Lớp 2A có 28 bạn nam. Số bạn nữ nhiều hơn số bạn nam 5 bạn. Hỏi lớp 2A có bao nhiêu bạn nữ?\nCon làm phép gì?',['Cộng','Trừ'],'Cộng',{why:'Bạn nữ nhiều hơn → lấy số bạn nam cộng thêm 5.'}),N('28 + 5 = ?',33,{u:'bạn'}),
+  M('Dân làng 4: Thùng thứ nhất có 62 l nước. Thùng thứ hai ít hơn thùng thứ nhất 15 l. Hỏi thùng thứ hai có bao nhiêu lít nước?\nCon làm phép gì?',['Cộng','Trừ'],'Trừ',{why:'Thùng thứ hai ít hơn → trừ.'}),N('62 − 15 = ?',47,{u:'l',...ss(62,15)}),
+  M('Dân làng 5: Bạn Nam có 16 viên bi. Bạn Hà có 9 viên bi. Hỏi bạn Nam có nhiều hơn bạn Hà mấy viên bi?\nCon làm phép gì?',['Cộng','Trừ'],'Trừ',{why:'Hỏi "nhiều hơn mấy" là so sánh: lấy số lớn trừ số bé.'}),N('16 − 9 = ?',7,{u:'viên bi',...ss(16,9)}),
+  M('🔍 Thám tử: Bến xe có 36 ô tô, thêm 27 ô tô vào bến. Bạn Thỏ viết:\n36 + 27 = 53 (ô tô). Đúng hay sai?',['Đúng','Sai'],'Sai',{why:'Bạn Thỏ quên nhớ 1.'}),N('Tính lại: 36 + 27 = ?',63,{u:'ô tô'}),
+  M('Bạn Thỏ viết "Đáp số: 53". Đáp số còn thiếu gì?',['Thiếu đơn vị: ô tô','Không thiếu gì'],'Thiếu đơn vị: ô tô'),
+  M('⭐ Bẫy của Bạch Tuộc: Bao gạo to nặng 50 kg. Bao gạo to nặng hơn bao gạo nhỏ 20 kg. Hỏi bao nhỏ nặng bao nhiêu?\nCon làm phép gì?',['Cộng','Trừ'],'Trừ',{why:'Bao to nặng hơn nên bao nhỏ nhẹ hơn → trừ.'}),N('50 − 20 = ?',30,{u:'kg'})]},
+ {id:6,name:'Tháp Đồng Hồ',date:'Chủ nhật, 3/1',intro:'Kim ngắn chỉ giờ, kim dài chỉ phút. Kim dài chỉ số 12 là giờ đúng, chỉ số 6 là 30 phút, chỉ số 3 là 15 phút.',qs:[
+  M('Đồng hồ chỉ mấy giờ?',['3 giờ','12 giờ 3 phút','3 giờ 30 phút'],'3 giờ',{v:clock(3,0)}),
+  M('Đồng hồ chỉ mấy giờ?',['8 giờ 30 phút','7 giờ 30 phút','6 giờ 7 phút'],'7 giờ 30 phút',{v:clock(7,30),why:'Kim ngắn ở giữa 7 và 8 nên vẫn là 7 giờ; kim dài chỉ 6 là 30 phút.'}),
+  M('Đồng hồ chỉ mấy giờ?',['9 giờ 15 phút','3 giờ 45 phút','9 giờ 3 phút'],'9 giờ 15 phút',{v:clock(9,15)}),
+  M('Đồng hồ chỉ mấy giờ?',['6 giờ','12 giờ','12 giờ 30 phút'],'12 giờ',{v:clock(12,0)}),
+  M('🔍 Thám tử: Bạn Sóc đọc đồng hồ này là "12 giờ 4 phút". Đúng phải đọc là:',['12 giờ 4 phút','4 giờ','4 giờ 12 phút'],'4 giờ',{v:clock(4,0),why:'Kim ngắn chỉ giờ (4), kim dài chỉ 12 là giờ đúng.'}),
+  M('🔍 Thám tử: Bạn Sóc đọc là "6 giờ 30 phút". Đúng phải đọc là:',['6 giờ 30 phút','5 giờ 30 phút','5 giờ 6 phút'],'5 giờ 30 phút',{v:clock(5,30),why:'Kim ngắn mới qua số 5, chưa tới 6.'}),
+  M('Ngày 25 tháng 12 là thứ mấy?',['Thứ Năm','Thứ Sáu','Thứ Bảy'],'Thứ Sáu',{v:cal()}),
+  N('Tháng 12 có mấy ngày Chủ nhật?',4,{v:cal(),why:'Ngày 6, 13, 20, 27.'}),
+  N('Ngày cuối cùng của tháng 12 là ngày mấy?',31,{v:cal()}),
+  N('Thứ Ba tuần này là ngày 22. Thứ Ba tuần sau là ngày mấy?',29,{v:cal(),why:'22 + 7 = 29.'}),
+  M('15 giờ còn gọi là:',['3 giờ chiều','5 giờ chiều'],'3 giờ chiều',{why:'15 − 12 = 3.'}),
+  M('Heo Mập học Toán lúc 19 giờ, tức là:',['9 giờ tối','7 giờ tối'],'7 giờ tối',{why:'19 − 12 = 7.'}),
+  N('1 ngày có bao nhiêu giờ?',24,{u:'giờ'}),N('1 giờ có bao nhiêu phút?',60,{u:'phút'}),
+  M('⭐ Con ra khỏi nhà lúc 6 giờ 30 phút. Đi 30 phút thì tới trường. Con tới trường lúc:',['6 giờ 60 phút','7 giờ','7 giờ 30 phút'],'7 giờ',{why:'30 phút + 30 phút = 60 phút = 1 giờ.'})]}
+];
+const BOSS={id:7,name:'Trùm Cuối – Bạch Tuộc Ẩu Đoảng',boss:1,intro:'Đề tổng hợp khoảng 35 phút. Bạch Tuộc có 20 trái tim. Mỗi câu đúng làm trùm mất trái tim. Không có thẻ cứu hộ, nhưng soát lại vẫn là vũ khí mạnh nhất!',qs:[
+  M('Câu 1. Số liền sau của 79 là:',['78','80','89','70'],'80',{hp:1}),
+  M('Câu 2. 8 + 7 = ?',['14','15','16','17'],'15',{hp:1}),
+  M('Câu 3. Số 65 gồm:',['6 chục và 5 đơn vị','5 chục và 6 đơn vị','60 chục và 5 đơn vị','6 đơn vị và 5 chục'],'6 chục và 5 đơn vị',{hp:1}),
+  M('Câu 4. Đồng hồ chỉ:',['12 giờ','9 giờ','9 giờ 30 phút','12 giờ 9 phút'],'9 giờ',{hp:1,v:clock(9,0)}),
+  M('Câu 5. Đường gấp khúc gồm 3 đoạn dài 2 cm, 4 cm, 5 cm. Độ dài đường gấp khúc là:',['9 cm','10 cm','11 cm','12 cm'],'11 cm',{hp:1}),
+  M('Câu 6. Ngày 20 tháng 12 là Chủ nhật. Ngày 21 tháng 12 là:',['Thứ Bảy','Thứ Hai','Thứ Ba','Thứ Sáu'],'Thứ Hai',{hp:1}),
+  N('Câu 7a. Đặt tính rồi tính:',83,{hp:1,...add(47,36)}),N('Câu 7b. Đặt tính rồi tính:',93,{hp:1,...add(65,28)}),
+  N('Câu 7c. Đặt tính rồi tính:',37,{hp:1,...sub(82,45)}),N('Câu 7d. Đặt tính rồi tính:',44,{hp:1,...sub(70,26)}),
+  M('Câu 8a. 9 + 5 … 15',['>','<','='],'<',{hp:1,why:'9 + 5 = 14, mà 14 < 15.'}),M('Câu 8b. 61 − 7 … 56',['>','<','='],'<',{hp:1,why:'61 − 7 = 54, mà 54 < 56.'}),
+  N('Câu 9a. Số?\n☐ + 8 = 15',7,{hp:1,s:'Soát: thay số vào ô, 8 cộng vào có ra 15 không?'}),N('Câu 9b. Số?\n32 + ☐ = 50',18,{hp:1,s:'Soát: 32 + số đó có ra 50 không?'}),
+  M('Câu 10. Thùng thứ nhất có 45 l nước. Thùng thứ hai có nhiều hơn thùng thứ nhất 18 l. Hỏi thùng thứ hai có bao nhiêu lít nước?\nCon làm phép gì?',['Cộng','Trừ'],'Cộng',{hp:1}),
+  N('Câu 10 (tiếp). 45 + 18 = ?',63,{hp:1}),
+  M('Câu 10 (tiếp). Phép tính viết đơn vị gì?',['(kg)','(l)','(cái)'],'(l)',{hp:1}),
+  M('Câu 10 (tiếp). Đáp số đúng là:',['63','63 l nước','27 l nước'],'63 l nước',{hp:1}),
+  N('Câu 11a. Tổng của 38 và 47 là:',85,{hp:1}),
+  N('Câu 11b. Số lớn nhất có hai chữ số trừ đi 9 thì bằng:',90,{hp:1,why:'Số lớn nhất có hai chữ số là 99; 99 − 9 = 90.'})]};
+
+let S={isl:{},boss:null,chest:false,bossOpen:false};
+let P=null;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const show=id=>{for(const s of ['map','play','parent'])$(s).hidden=s!==id;window.scrollTo(0,0)};
+let actx=null;
+function beep(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.35);o.start();o.stop(actx.currentTime+.36)}catch(e){}}
+
+const POS=[[95,470],[265,420],[95,345],[265,285],[95,215],[265,150]];
+function pig(x,y,s=1){return `<g transform="translate(${x},${y}) scale(${s})"><g class="bob"><ellipse cx="0" cy="26" rx="26" ry="6" fill="#0b4d66" opacity=".35"/><path d="M-30 6h60l-8 18h-44z" fill="#8a4b22"/><rect x="-2" y="-40" width="4" height="46" fill="#5b3a1a"/><path d="M2 -40l26 12-26 10z" fill="#ff6b4a"/><circle cx="-6" cy="-8" r="15" fill="#ffb3c7"/><path d="M-18 -18l-4 -10 10 4z" fill="#ff8fb0"/><path d="M4 -20l6 -9 1 11z" fill="#ff8fb0"/><ellipse cx="-4" cy="-4" rx="7" ry="5" fill="#ff8fb0"/><circle cx="-6" cy="-4" r="1.4" fill="#7a2a45"/><circle cx="-2" cy="-4" r="1.4" fill="#7a2a45"/><circle cx="-12" cy="-12" r="2" fill="#11314a"/><circle cx="1" cy="-12" r="2" fill="#11314a"/><path d="M-22 -20q16 -14 32 0z" fill="#11314a"/></g></g>`}
+function octo(x,y,s=1){return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-30 4q-4 22-14 26M-16 8q-2 22-8 28M0 8v30M16 8q2 22 8 28M30 4q4 22 14 26" stroke="#9b2fc4" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-34 8q0-44 34-44t34 44z" fill="#b23ad6"/><path d="M-20 -24q14-12 30-4" stroke="#d98bf0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-11" cy="-6" r="8" fill="#fff"/><circle cx="11" cy="-6" r="8" fill="#fff"/><circle cx="-9" cy="-4" r="4" fill="#11314a"/><circle cx="13" cy="-8" r="4" fill="#11314a"/><path d="M-8 6q8 6 16 0" stroke="#11314a" stroke-width="3" fill="none"/></g>`}
+function drawMap(){
+  const done=ISL.filter(i=>S.isl[i.id]?.done).length, open=done>=6||S.bossOpen;
+  let p=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0ef"/><stop offset="1" stop-color="#1a8fb3"/></linearGradient></defs><rect width="360" height="540" fill="url(#sk)"/>`;
+  for(let i=0;i<14;i++)p+=`<path d="M${(i*53)%330+10} ${40+i*37}q8-6 16 0t16 0" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none"/>`;
+  p+=`<path d="M95 470 C190 470,250 450,265 420 S120 380,95 345 S250 310,265 285 S110 245,95 215 S250 180,265 150 S180 80,180 70" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>`;
+  ISL.forEach((s,k)=>{const [x,y]=POS[k],st=S.isl[s.id],d=st?.done;
+    p+=`<g class="isl" data-id="${s.id}" tabindex="0" role="button" aria-label="Chặng ${s.id}: ${s.name}${d?', đã xong':''}">
+    <ellipse cx="${x}" cy="${y+16}" rx="62" ry="20" fill="#0b6f8f" opacity=".35"/><ellipse class="s" cx="${x}" cy="${y+8}" rx="58" ry="22" fill="#f7d98b" stroke="#e3b95a" stroke-width="3"/>
+    <path d="M${x-30} ${y+2}q30-26 60 0" fill="#3fb36b"/><rect x="${x+20}" y="${y-30}" width="5" height="34" rx="2" fill="#8a5a2b"/><path d="M${x+22} ${y-30}q-22-6-26 8M${x+22} ${y-30}q20-10 26 6M${x+22} ${y-30}q-4-18 12-20" stroke="#2f9e5b" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="${x-30}" cy="${y-18}" r="17" fill="${d?'#1f9d55':'#ff6b4a'}" stroke="#fff" stroke-width="3"/><text x="${x-30}" y="${y-12}" text-anchor="middle" fill="#fff" font-weight="800" font-size="18">${d?'✓':s.id}</text>
+    <text x="${x}" y="${y+46}" text-anchor="middle" font-weight="800" font-size="15" fill="#fff" stroke="#0b4d66" stroke-width="3" paint-order="stroke">${s.name}</text>
+    ${d?`<text x="${x}" y="${y+64}" text-anchor="middle" font-size="14" fill="#ffd24d" stroke="#0b4d66" stroke-width="3" paint-order="stroke" font-weight="800">${'★'.repeat(st.stars)}${'☆'.repeat(3-st.stars)}</text>`:''}</g>`});
+  p+=`<g class="isl" data-id="7" tabindex="0" role="button" aria-label="Trùm cuối${open?'':', còn khóa'}"><path d="M120 92q60-80 120 0z" fill="#4a4e69"/><path d="M150 92q30-38 60 0z" fill="#22223b"/>${octo(180,72,.6)}
+  <text x="180" y="112" text-anchor="middle" font-weight="800" font-size="15" fill="#fff" stroke="#22223b" stroke-width="3" paint-order="stroke">${open?'Hang Trùm Cuối':'🔒 Cần đủ 6 mảnh bản đồ'}</text></g>`;
+  p+=`<g transform="translate(300,40)"><rect x="-26" y="-6" width="52" height="34" rx="6" fill="${S.chest?'#ffd24d':'#a0662c'}" stroke="#5b3a1a" stroke-width="3"/><path d="M-26 -6q26-26 52 0" fill="${S.chest?'#ffe9a0':'#8a5a2b'}" stroke="#5b3a1a" stroke-width="3"/><rect x="-5" y="4" width="10" height="10" fill="#ffd24d" stroke="#5b3a1a" stroke-width="2"/></g>`;
+  const [px,py]=POS[Math.min(done,5)];p+=pig(px+(done<6?-2:0)+4,py-40,.8);
+  $('mapsvg').innerHTML=p;
+  const stars=ISL.reduce((a,i)=>a+(S.isl[i.id]?.stars||0),0);
+  $('stat').innerHTML=`<span class="pill">Mảnh bản đồ: ${done}/6</span><span class="pill">★ ${stars}/18</span><span class="pill">${S.chest?'Rương đã mở!':'Rương chưa mở'}</span>`;
+  $('mapsvg').querySelectorAll('.isl').forEach(g=>{const go=()=>start(+g.dataset.id);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+}
+
+function start(id){
+  const isl=id==7?BOSS:ISL[id-1];
+  if(id==7&&!(ISL.every(i=>S.isl[i.id]?.done)||S.bossOpen)){P=null;intro(isl,true);return}
+  P={isl,i:-1,score:0,wrong:0,rescue:isl.boss?0:1,hp:0,letters:[],bingo:[],missed:[],sel:null,val:'',soat:false,state:'q',retry:false,qs:isl.qs};
+  intro(isl,false);
+}
+function intro(isl,locked){
+  show('play');
+  $('playCard').innerHTML=`<div class="center">${isl.boss?`<svg width="140" height="110" viewBox="-60 -50 120 100">${octo(0,0,1.1)}</svg>`:`<svg width="120" height="100" viewBox="-50 -60 100 100">${pig(0,0,1.3)}</svg>`}</div>
+  <h2 style="margin:4px 0;font-size:28px;line-height:1.1">${isl.boss?'':'Chặng '+isl.id+' – '}${isl.name}</h2>${isl.date?`<p class="note" style="margin:0">Lịch gợi ý: ${isl.date}</p>`:''}
+  <div class="intro">${locked?'Hang Trùm Cuối còn khóa. Con hãy đi qua đủ 6 hòn đảo để lấy 6 mảnh bản đồ nhé!':isl.intro}</div>
+  ${locked?'':`<p style="margin:0 0 10px"><b>Luật chơi:</b> chọn hoặc nhập đáp án → bấm <b>“✔ Con đã soát lại”</b> → bấm <b>Kiểm tra</b>. Không cần làm nhanh, chỉ cần đúng và cẩn thận!${isl.boss?'':' Con có 1 thẻ cứu hộ để sửa một câu sai vì ẩu.'}</p>`}
+  <div class="row">${locked?'':'<button class="big" id="go">Bắt đầu!</button>'}<button id="back">Về bản đồ</button></div>`;
+  $('back').onclick=home;if(!locked)$('go').onclick=next;
+}
+function home(){P=null;drawMap();show('map')}
+function next(){P.i++;P.sel=null;P.val='';P.soat=false;P.state='q';P.used=false;
+  if(P.i>=P.qs.length)return finish();renderQ()}
+function curQ(){return P.qs[P.i]}
+function renderQ(fb=''){
+  const q=curQ(),isl=P.isl;
+  let h=`<div class="top"><span>${isl.boss?'Trùm Cuối':'Chặng '+isl.id}${P.retry?' · Tái đấu':''} · Câu ${P.i+1}/${P.qs.length}</span><span>${isl.boss?'':'Thẻ cứu hộ: '+P.rescue}</span></div>`;
+  if(isl.boss){const left=20-P.hp;h+=`<div class="row" style="justify-content:space-between;font-weight:800"><span>Máu Bạch Tuộc</span><span>${left}/20 ♥</span></div><div class="hp"><i style="width:${left*5}%"></i></div>`}
+  if(isl.msg&&q.L!=null){const m=isl.msg.split('');let k=0;h+=`<div class="letters" aria-label="Mật thư">${m.map(c=>c===' '?'<span class="gap"></span>':`<span>${P.letters[k++]||'?'}</span>`).join('')}</div>`}
+  if(isl.bingo&&q.B)h+=`<div class="bingo" aria-label="Bảng Bingo">${isl.bingo.map(n=>`<span class="${P.bingo.includes(n)?'hit':''}">${n}</span>`).join('')}</div>`;
+  h+=`<div class="q">${q.q}</div>`;
+  if(q.v)h+=`<div class="vis">${q.v}</div>`;
+  const lock=P.state!=='q';
+  if(q.t==='mc')h+=`<div class="ch">${q.ch.map((c,k)=>`<button data-k="${k}" class="${P.sel===c?'sel':''}" ${lock?'disabled':''}>${c}</button>`).join('')}</div>`;
+  else h+=`<div class="ans"><b id="ansbox" aria-live="polite">${P.val||'&nbsp;'}</b>${q.u?`<span>${q.u}</span>`:''}</div>
+    <div class="kp">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-d="${d}" ${lock?'disabled':''}>${d}</button>`).join('')}<button data-d="x" ${lock?'disabled':''} aria-label="Xóa" style="grid-column:span 5">Xóa</button></div>`;
+  if(P.state==='q'){const has=q.t==='mc'?P.sel!=null:P.val!=='';
+    h+=`<div class="chk"><button class="soat ${P.soat?'on':''}" id="soat" ${has?'':'disabled'}>${P.soat?'✔ Con đã soát lại':'☐ Con đã soát lại chưa?'}${q.s?`<br><small style="font-weight:600">${q.s}</small>`:''}</button>
+    <button class="big" id="check" ${has&&P.soat?'':'disabled'}>Kiểm tra</button></div>`}
+  h+=fb;
+  $('playCard').innerHTML=h+`<div class="row" style="margin-top:14px"><button id="quit" style="font-size:15px;min-height:44px">Về bản đồ</button></div>`;
+  $('quit').onclick=()=>{if(confirmQuit())home()};
+  $('playCard').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{P.sel=q.ch[+b.dataset.k];P.soat=false;renderQ()});
+  $('playCard').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>key(b.dataset.d));
+  if($('soat'))$('soat').onclick=()=>{P.soat=!P.soat;renderQ()};
+  if($('check'))$('check').onclick=check;
+  const nb=$('nextBtn');if(nb){nb.onclick=next;nb.focus()}
+  const rb=$('useRescue');if(rb)rb.onclick=()=>{P.rescue--;P.used=true;P.sel=null;P.val='';P.soat=false;P.state='q';renderQ()};
+  const sb=$('showAns');if(sb)sb.onclick=()=>reveal();
+}
+let quitArmed=false;
+function confirmQuit(){if(!P||P.i<0)return true;if(quitArmed){quitArmed=false;return true}quitArmed=true;const b=$('quit');b.textContent='Bấm lần nữa để về (bài đang làm sẽ không lưu)';setTimeout(()=>{quitArmed=false},4000);return false}
+function key(d){if(!P||P.state!=='q'||curQ().t!=='num')return;if(d==='x')P.val=P.val.slice(0,-1);else if(P.val.length<3)P.val=(P.val==='0'?'':P.val)+d;P.soat=false;renderQ()}
+function check(){
+  const q=curQ();const ok=q.t==='mc'?P.sel===q.a:+P.val===q.a;
+  if(ok){P.score++;if(q.hp)P.hp+=q.hp;if(q.L!=null)P.letters[q.L]=P.isl.msg.replace(/ /g,'')[q.L];if(q.B)P.bingo.push(q.a);
+    P.state='done';beep(true);
+    const praise=['Đúng rồi! Thuyền trưởng cẩn thận quá!','Chính xác! Soát lại thật tốt!','Tuyệt vời!','Giỏi lắm!'][P.i%4];
+    renderQ(`<div class="fb ok">${praise}${q.L!=null?' Mở được chữ: '+P.letters[q.L]:''}${P.isl.boss?' Bạch Tuộc mất '+q.hp+' ♥!':''}</div><div class="row" style="margin-top:10px"><button class="big" id="nextBtn">Tiếp</button></div>`);
+  }else{
+    beep(false);
+    if(!P.used)P.wrong++;
+    if(P.rescue>0&&!P.used){P.state='wrong';renderQ(`<div class="fb no">Ối! Chưa đúng rồi. Bạch Tuộc làm con tính vội phải không?<p>Con có muốn dùng <b>thẻ cứu hộ</b> để soát và làm lại câu này không?</p></div><div class="row" style="margin-top:10px"><button class="big" id="useRescue">Dùng thẻ cứu hộ</button><button id="showAns">Xem đáp án</button></div>`)}
+    else reveal();
+  }
+}
+function reveal(){const q=curQ();P.state='done';P.missed.push(q);if(q.L!=null)P.letters[q.L]=P.isl.msg.replace(/ /g,'')[q.L];if(q.B)P.bingo.push(q.a);
+  renderQ(`<div class="fb no">Chưa đúng. Đáp án là: <b>${q.a}${q.u&&q.t==='num'?' '+q.u:''}</b>${q.why?`<p>${q.why}</p>`:''}<p>Không sao, lần sau mình soát lại kỹ hơn nhé!</p></div><div class="row" style="margin-top:10px"><button class="big" id="nextBtn">Tiếp</button></div>`)}
+function finish(){
+  const isl=P.isl,tot=P.qs.length;
+  if(isl.boss){
+    const hp=P.hp;let win=false,msg='';
+    if(!P.retry){S.boss={hp,date:new Date().toLocaleDateString('vi-VN'),wrong:P.wrong};win=hp>=16;}
+    else win=P.missed.length===0;
+    if(win)S.chest=true;save();
+    const missed=P.missed.slice();
+    $('playCard').innerHTML=`<div class="center"><svg width="150" height="120" viewBox="-60 -50 120 100">${octo(0,0,1.1)}</svg>
+    <h2 style="margin:0;font-size:28px">${win?'Thắng rồi! Bạch Tuộc chạy mất!':'Bạch Tuộc vẫn còn máu!'}</h2>
+    ${P.retry?'':`<p class="stars" style="font-size:30px;color:#ff5fa2;text-shadow:none">${hp}/20 ♥</p><p>Tương đương <b>${hp/2} điểm</b> trên thang 10.</p>`}
+    ${win?`<div class="intro" style="font-size:20px"><b>Rương Kho Báu đã mở!</b><br>Con hãy gọi bố mẹ để nhận quà nhé!</div>`:`<div class="intro">Cần từ 16 ♥ (8 điểm). Cùng bố mẹ xem lại ${missed.length} câu sai, rồi <b>tái đấu</b> chỉ với các câu đó. Sửa đúng hết là mở được rương!</div>`}
+    <div class="row" style="justify-content:center">${!win&&missed.length?'<button class="big" id="again">Tái đấu</button>':''}<button id="back">Về bản đồ</button></div></div>`;
+    $('back').onclick=home;if($('again'))$('again').onclick=()=>{P={isl,i:-1,score:0,wrong:0,rescue:0,hp:0,letters:[],bingo:[],missed:[],sel:null,val:'',soat:false,state:'q',retry:true,qs:missed};next()};
+    return;
+  }
+  const stars=P.wrong===0?3:P.score>=tot-2?2:1;
+  const prev=S.isl[isl.id];
+  S.isl[isl.id]={done:true,stars:Math.max(stars,prev?.stars||0),last:{score:P.score,tot,wrong:P.wrong,stars,date:new Date().toLocaleDateString('vi-VN')},plays:(prev?.plays||0)+1};save();
+  $('playCard').innerHTML=`<div class="center"><svg width="120" height="100" viewBox="-50 -60 100 100">${pig(0,0,1.3)}</svg>
+  <h2 style="margin:0;font-size:28px">Qua ${isl.name}!</h2><p class="stars" aria-label="${stars} sao">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</p>
+  <p>Đúng <b>${P.score}/${tot}</b> câu · Lỗi ẩu: <b>${P.wrong}</b></p>
+  ${isl.msg?`<div class="intro" style="font-size:22px">Lời nhắn bí mật: <b>${isl.msg}!</b></div>`:''}
+  <div class="intro">Nhận <b>mảnh bản đồ số ${isl.id}</b>! ${P.wrong===0?'Không có lỗi ẩu nào – thuyền trưởng cẩn thận tuyệt vời!':'Lần sau soát lại kỹ hơn để được 3 sao nhé!'}</div>
+  <div class="row" style="justify-content:center"><button class="big" id="back">Về bản đồ</button><button id="again">Chơi lại đảo này</button></div></div>`;
+  $('back').onclick=home;$('again').onclick=()=>start(isl.id);beep(true);
+}
+
+function parent(){
+  show('parent');
+  const rows=ISL.map(i=>{const s=S.isl[i.id],l=s?.last;return `<tr><td>${i.id}. ${i.name}</td><td>${s?'★'.repeat(s.stars):'–'}</td><td>${l?l.score+'/'+l.tot:'–'}</td><td>${l?l.wrong:'–'}</td><td>${l?l.date:'–'}</td></tr>`}).join('');
+  $('parentCard').innerHTML=`<h2 style="margin:0 0 6px;font-size:28px;line-height:1.1">Góc phụ huynh</h2>
+  <p class="note" style="margin:0 0 10px">Kết quả lưu trên máy này. "Lỗi ẩu" là số câu con trả lời sai ở lần đầu – mục tiêu là con số này giảm dần.</p>
+  <div class="tw"><table class="t"><tr><th>Chặng</th><th>Sao</th><th>Đúng</th><th>Lỗi ẩu</th><th>Ngày</th></tr>${rows}
+  <tr><td><b>Trùm Cuối</b></td><td colspan="2">${S.boss?S.boss.hp+'/20 ♥ ('+S.boss.hp/2+' điểm)':'–'}</td><td>${S.boss?S.boss.wrong:'–'}</td><td>${S.boss?S.boss.date:'–'}</td></tr></table></div>
+  <p><b>Rương kho báu:</b> ${S.chest?'đã mở – nhớ trao quà cho con!':'chưa mở (cần từ 16 ♥ hoặc tái đấu sửa đúng hết câu sai).'}</p>
+  <div class="intro"><b>Gợi ý:</b> mỗi buổi chơi 1 chặng khoảng 20 phút theo lịch. Ngồi cạnh con, khen khi con tự soát lại. Quà trong rương nên là sticker, bút màu, được chọn truyện hay đi công viên – không phải đồ ăn vặt hay tiền.</div>
+  <div class="row"><button id="unlock">${S.bossOpen?'Đã mở khóa Trùm Cuối':'Mở khóa Trùm Cuối sớm (nếu sắp thi)'}</button><button id="reset">Xóa toàn bộ kết quả</button><button class="big" id="back2">Về bản đồ</button></div>
+  <div id="cf"></div>`;
+  $('back2').onclick=home;
+  $('unlock').onclick=()=>{S.bossOpen=true;save();parent()};
+  $('reset').onclick=()=>{$('cf').innerHTML=`<div class="confirm">Xóa hết sao, mảnh bản đồ và kết quả trùm trên máy này?<div class="row" style="margin-top:8px"><button class="big" id="yes">Xóa</button><button id="no">Không</button></div></div>`;
+    $('yes').onclick=()=>{S={isl:{},boss:null,chest:false,bossOpen:false};save();parent()};$('no').onclick=()=>{$('cf').innerHTML=''}};
+}
+$('parentBtn').onclick=parent;
+document.addEventListener('keydown',e=>{if(!P||$('play').hidden)return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('x')});
+
+function boot(d){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  const src=(d&&d.isl)?d:saved;if(src&&src.isl)S={isl:src.isl||{},boss:src.boss||null,chest:!!src.chest,bossOpen:!!src.bossOpen};
+  drawMap();show('map');
+}
+if(window.claude?.hot?.snapshot)window.claude.hot.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
