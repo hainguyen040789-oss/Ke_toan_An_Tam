@@ -11,6 +11,7 @@ Repository này chứa agent hỗ trợ vận hành phòng kế toán. Người 
 
 ## Học tập của các con
 
-- Agent giáo viên: `.claude/agents/giao-vien-gia-dinh.md` – dạy Toán, Ngữ văn (Tiếng Việt), Tiếng Anh, Tự nhiên – Xã hội cho 3 bé lớp 2, 6, 9. Mọi yêu cầu học tập giao cho agent này.
+- Agent giáo viên: `.claude/agents/giao-vien-gia-dinh.md` – dạy Toán, Ngữ văn (Tiếng Việt), Tiếng Anh, Tự nhiên – Xã hội cho 3 bé lớp 2, 6, 9. Mọi yêu cầu học tập giao cho agent này, trừ Toán lớp 2.
+- Agent Toán lớp 2: `.claude/agents/giao-vien-toan-lop-2.md` – riêng môn Toán của Heo Mập (lớp 2), sửa tính ẩu. Bài luyện lưu ở `hoc-tap/bai-lam/lop-2/`.
 - Hướng dẫn và gói cài đặt: `hoc-tap/HUONG-DAN.md`, `hoc-tap/goi-giao-vien-gia-dinh.zip`.
 - Hồ sơ học sinh: `hoc-tap/ho-so-hoc-sinh.md`. Lịch học: `hoc-tap/lich-hoc.md`. Bài luyện: `hoc-tap/bai-lam/`. Nhật ký: `hoc-tap/nhat-ky/`.
