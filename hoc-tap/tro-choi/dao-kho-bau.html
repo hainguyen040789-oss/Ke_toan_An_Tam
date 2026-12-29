@@ -1,5 +1,5 @@
 <title>Đảo Kho Báu</title>
-<meta name="claude:search" content="Trò chơi ôn tập Toán lớp 2 học kỳ I dạng phiêu lưu trên biển: thuyền trưởng heo đi qua 6 hòn đảo, mỗi đảo là một loạt câu hỏi cộng trừ, kg và lít, hình học, bài toán có lời văn, xem đồng hồ và lịch. Bé bấm chọn đáp án hoặc nhập số bằng bàn phím lớn, phải bấm nút soát lại trước khi kiểm tra, rồi đánh trùm cuối bạch tuộc để mở rương kho báu. Giống một game học toán cho trẻ em với bản đồ đảo, ngôi sao và mảnh bản đồ.">
+<meta name="claude:search" content="Trò chơi ôn tập Toán lớp 2 học kỳ I dạng phiêu lưu trên biển: thuyền trưởng heo đi qua 6 hòn đảo, mỗi đảo là một loạt câu hỏi cộng trừ, kg và lít, hình học, bài toán có lời văn, xem đồng hồ và lịch. Bé bấm chọn đáp án hoặc nhập số bằng bàn phím lớn, phải bấm nút soát lại trước khi kiểm tra, rồi đánh trùm cuối bạch tuộc để mở rương kho báu. Giống một game học toán cho trẻ em với bản đồ đảo, ngôi sao và mảnh bản đồ. Có thêm quần đảo luyện thêm với bài tính nhẩm và đặt tính sinh số mới mỗi lần chơi.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -59,6 +59,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .tw{overflow-x:auto}
 .note{color:var(--soft);font-size:15px}
+.bonus{margin-top:14px}.bonus h2{margin:0 0 4px;font-size:24px}.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.bl button{text-align:left;font-weight:800;font-size:17px;min-height:64px;line-height:1.25}.bl small{display:block;font-weight:600;color:#ff9f1c}
 .intro{background:light-dark(#fff6dc,#1c3346);border-radius:16px;padding:12px 14px;margin:8px 0 14px}
 .confirm{margin-top:10px;padding:12px;border-radius:14px;background:light-dark(#ffe9e5,#3b1c1a)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -77,6 +78,13 @@ table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th
     </div>
     <div class="row" style="margin-top:14px;justify-content:space-between">
       <span class="pill">Chạm vào một hòn đảo để chơi</span>
+    </div>
+    <div class="card bonus">
+      <h2>Quần đảo Luyện Thêm</h2>
+      <p class="note" style="margin:0 0 10px">Không bắt buộc để đánh trùm. Chơi thêm để nhận sao vàng và luyện tính cẩn thận.</p>
+      <div class="bl" id="bonusList"></div>
+    </div>
+    <div class="row" style="margin-top:14px;justify-content:flex-end">
       <button id="parentBtn">Góc phụ huynh</button>
     </div>
   </section>
@@ -208,6 +216,46 @@ const BOSS={id:7,name:'Trùm Cuối – Bạch Tuộc Ẩu Đoảng',boss:1,intr
   N('Câu 11a. Tổng của 38 và 47 là:',85,{hp:1}),
   N('Câu 11b. Số lớn nhất có hai chữ số trừ đi 9 thì bằng:',90,{hp:1,why:'Số lớn nhất có hai chữ số là 99; 99 − 9 = 90.'})]};
 
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function genNham(){const q=[];
+  for(let i=0;i<4;i++){const a=rnd(5,9),b=rnd(11-a,9);q.push(N(`${a} + ${b} = ?`,a+b,{s:`Soát: ${a} bù mấy cho đủ 10? Còn lại mấy?`,why:`${a} + ${10-a} = 10, thêm ${b-(10-a)} nữa là ${a+b}.`}))}
+  for(let i=0;i<4;i++){const b=rnd(3,9),c=rnd(11,b+9);q.push(N(`${c} − ${b} = ?`,c-b,ss(c,b)))}
+  for(let i=0;i<2;i++){const a=rnd(1,5)*10,b=rnd(1,4)*10;q.push(i?N(`${a+b} − ${b} = ?`,a,ss(a+b,b)):N(`${a} + ${b} = ?`,a+b,{why:`${a/10} chục + ${b/10} chục = ${(a+b)/10} chục.`}))}
+  const a=rnd(2,7)*10+rnd(5,9),b=rnd(11-a%10,9);q.push(N(`${a} + ${b} = ?`,a+b,{s:'Soát: cộng đơn vị qua 10 thì hàng chục tăng 1.'}));
+  const c=rnd(3,8)*10+rnd(1,4),d=rnd(c%10+1,9);q.push(N(`${c} − ${d} = ?`,c-d,ss(c,d)));
+  const x=rnd(5,9),y=rnd(11-x,9),bad=x+y-1;q.push(M(`🔍 Thám tử: Bạn Thỏ tính ${x} + ${y} = ${bad}.\nĐúng hay sai?`,['Đúng','Sai'],'Sai',{why:`${x} + ${y} = ${x+y}.`}));
+  return shuf(q)}
+function genCot(){const q=[];
+  for(let i=0;i<4;i++){const a=rnd(1,6)*10+rnd(3,9),b=rnd(1,8-Math.floor(a/10))*10+rnd(11-a%10,9);q.push(N('Đặt tính rồi tính:',a+b,add(a,b)))}
+  for(let i=0;i<4;i++){const a=rnd(3,9)*10+rnd(0,6),b=rnd(1,Math.floor(a/10)-2)*10+rnd(a%10+1,9);q.push(N('Đặt tính rồi tính:',a-b,sub(a,b)))}
+  const a=rnd(2,5)*10+rnd(5,9),b=rnd(1,3)*10+rnd(11-a%10,9);
+  q.push(M(`🔍 Thám tử: Bạn Gấu tính ${a} + ${b} = ${a+b-10}.\nĐúng hay sai?`,['Đúng','Sai'],'Sai',{why:'Bạn Gấu quên nhớ 1 sang hàng chục.'}),N('Tính lại giúp bạn Gấu:',a+b,add(a,b)));
+  return q}
+const BONUS=[
+ {id:8,name:'Đảo Bão Số',gen:genNham,intro:'Tính nhẩm cộng trừ qua 10 và số tròn chục. Mỗi lần chơi là một bộ số MỚI – chơi bao nhiêu lần cũng được! Nhớ: tính xong, soát lại rồi mới kiểm tra.'},
+ {id:9,name:'Đảo Cột Thẳng 2',gen:genCot,intro:'Đặt tính có nhớ trong phạm vi 100. Mỗi lần chơi số lại đổi! Thẳng cột, tính từ phải sang trái, nhớ 1 thì ghi nhớ.'},
+ {id:10,name:'Đảo Ô Trống',intro:'Tìm số trong ô trống, so sánh >, <, =, số hạng – tổng, số bị trừ – hiệu. Mẹo: thay số con tìm được vào ô rồi tính lại xem có đúng không.',qs:[
+  N('Số?\n☐ + 6 = 14',8,{s:'Soát: 8 + 6 có ra 14 không?'}),N('Số?\n15 − ☐ = 9',6,{s:'Soát: 15 − số đó có ra 9 không?'}),
+  N('Số?\n☐ − 7 = 8',15,{s:'Soát: số đó trừ 7 có ra 8 không?',why:'8 + 7 = 15.'}),N('Số?\n27 + ☐ = 40',13,{s:'Soát: 27 + số đó có ra 40 không?'}),
+  N('Số?\n☐ + 25 = 61',36,{s:'Soát: lấy 61 − 25.',why:'61 − 25 = 36.'}),N('Số?\n52 − ☐ = 30',22,{s:'Soát: 52 − số đó có ra 30 không?'}),
+  M('7 + 8 … 16',['>','<','='],'<',{why:'7 + 8 = 15, mà 15 < 16.'}),M('43 − 8 … 35',['>','<','='],'=',{why:'43 − 8 = 35.'}),M('29 + 6 … 34',['>','<','='],'>',{why:'29 + 6 = 35, mà 35 > 34.'}),
+  N('Tổng của 26 và 9 là:',35),N('Hiệu của 50 và 18 là:',32,ss(50,18)),
+  N('Hai số hạng có tổng là 70. Một số hạng là 34.\nSố hạng kia là:',36,{why:'70 − 34 = 36.'}),
+  N('10, 20, 30, ?, 50\nSố còn thiếu là:',40),N('12, 14, 16, ?, 20\nSố còn thiếu là:',18,{why:'Mỗi số hơn số trước 2.'}),
+  N('Số lớn nhất có hai chữ số khác nhau là:',98,{why:'99 có hai chữ số giống nhau, nên là 98.'}),
+  M('🔍 Thám tử: ☐ + 9 = 17. Bạn Thỏ điền 26.\nĐúng hay sai?',['Đúng','Sai'],'Sai',{why:'Bạn Thỏ cộng 17 + 9. Đúng phải lấy 17 − 9 = 8.'}),N('Sửa lại giúp bạn Thỏ: ☐ + 9 = 17',8)]},
+ {id:11,name:'Đảo Nhiều Hơn – Ít Hơn',intro:'Bài toán có lời văn. Đọc kỹ đề, gạch chân câu hỏi. "Nhiều hơn, thêm, tất cả" thường là cộng; "ít hơn, bớt, còn lại, nhiều hơn mấy" thường là trừ – nhưng phải đọc kỹ xem hỏi cái gì!',qs:[
+  M('Hoa có 25 nhãn vở. Lan có nhiều hơn Hoa 8 nhãn vở. Hỏi Lan có bao nhiêu nhãn vở?\nCon làm phép gì?',['Cộng','Trừ'],'Cộng'),N('25 + 8 = ?',33,{u:'nhãn vở'}),
+  M('Đàn gà có 42 con. Đàn vịt ít hơn đàn gà 15 con. Hỏi đàn vịt có bao nhiêu con?\nCon làm phép gì?',['Cộng','Trừ'],'Trừ'),N('42 − 15 = ?',27,{u:'con',...ss(42,15)}),
+  M('Bao đường nặng 35 kg. Bao muối nặng hơn bao đường 6 kg. Hỏi bao muối nặng bao nhiêu?\nCon làm phép gì?',['Cộng','Trừ'],'Cộng'),N('35 + 6 = ?',41,{u:'kg'}),
+  M('Cây cam có 64 quả, cây bưởi có 38 quả. Hỏi cây cam nhiều hơn cây bưởi mấy quả?\nCon làm phép gì?',['Cộng','Trừ'],'Trừ',{why:'"Nhiều hơn mấy" là so sánh: số lớn trừ số bé.'}),N('64 − 38 = ?',26,{u:'quả',...ss(64,38)}),
+  M('Mẹ hái được 36 quả ổi, chị hái được 29 quả ổi. Hỏi cả hai người hái được bao nhiêu quả ổi?\nCon làm phép gì?',['Cộng','Trừ'],'Cộng'),N('36 + 29 = ?',65,{u:'quả ổi',...add(36,29)}),
+  M('Can có 50 l dầu. Đã bán 24 l. Hỏi can còn lại bao nhiêu lít dầu?\nCon làm phép gì?',['Cộng','Trừ'],'Trừ'),N('50 − 24 = ?',26,{u:'l',...ss(50,24)}),
+  M('⭐ Bẫy: Anh 13 tuổi. Anh hơn em 5 tuổi. Hỏi em bao nhiêu tuổi?\nCon làm phép gì?',['Cộng','Trừ'],'Trừ',{why:'Anh hơn em, tức là em kém anh → trừ.'}),N('13 − 5 = ?',8,{u:'tuổi',...ss(13,5)}),
+  M('🔍 Thám tử: Lớp 2B có 34 bạn, trong đó có 16 bạn nữ. Hỏi có bao nhiêu bạn nam? Bạn Gấu viết 34 + 16 = 50.\nĐúng hay sai?',['Đúng','Sai'],'Sai',{why:'Cả lớp bớt đi số bạn nữ thì còn số bạn nam → phải trừ.'}),N('Tính lại: 34 − 16 = ?',18,{u:'bạn',...ss(34,16)})]}
+];
+const LBL=i=>i.boss?'Trùm Cuối':i.id>7?i.name:'Chặng '+i.id;
 let S={isl:{},boss:null,chest:false,bossOpen:false};
 let P=null;
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
@@ -236,21 +284,23 @@ function drawMap(){
   p+=`<g transform="translate(300,40)"><rect x="-26" y="-6" width="52" height="34" rx="6" fill="${S.chest?'#ffd24d':'#a0662c'}" stroke="#5b3a1a" stroke-width="3"/><path d="M-26 -6q26-26 52 0" fill="${S.chest?'#ffe9a0':'#8a5a2b'}" stroke="#5b3a1a" stroke-width="3"/><rect x="-5" y="4" width="10" height="10" fill="#ffd24d" stroke="#5b3a1a" stroke-width="2"/></g>`;
   const [px,py]=POS[Math.min(done,5)];p+=pig(px+(done<6?-2:0)+4,py-40,.8);
   $('mapsvg').innerHTML=p;
+  $('bonusList').innerHTML=BONUS.map(b=>{const st=S.isl[b.id];return `<button data-b="${b.id}">${b.name}<small>${st?'★'.repeat(st.stars)+'☆'.repeat(3-st.stars)+(st.plays>1?' · đã chơi '+st.plays+' lần':''):b.gen?'Số đổi mỗi lần chơi':'Chưa chơi'}</small></button>`}).join('');
+  $('bonusList').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>start(+b.dataset.b));
   const stars=ISL.reduce((a,i)=>a+(S.isl[i.id]?.stars||0),0);
-  $('stat').innerHTML=`<span class="pill">Mảnh bản đồ: ${done}/6</span><span class="pill">★ ${stars}/18</span><span class="pill">${S.chest?'Rương đã mở!':'Rương chưa mở'}</span>`;
+  $('stat').innerHTML=`<span class="pill">Mảnh bản đồ: ${done}/6</span><span class="pill">★ ${stars}/18</span><span class="pill">Luyện thêm ★ ${BONUS.reduce((a,i)=>a+(S.isl[i.id]?.stars||0),0)}</span><span class="pill">${S.chest?'Rương đã mở!':'Rương chưa mở'}</span>`;
   $('mapsvg').querySelectorAll('.isl').forEach(g=>{const go=()=>start(+g.dataset.id);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 }
 
 function start(id){
-  const isl=id==7?BOSS:ISL[id-1];
+  const isl=id==7?BOSS:id>7?BONUS.find(b=>b.id==id):ISL[id-1];
   if(id==7&&!(ISL.every(i=>S.isl[i.id]?.done)||S.bossOpen)){P=null;intro(isl,true);return}
-  P={isl,i:-1,score:0,wrong:0,rescue:isl.boss?0:1,hp:0,letters:[],bingo:[],missed:[],sel:null,val:'',soat:false,state:'q',retry:false,qs:isl.qs};
+  P={isl,i:-1,score:0,wrong:0,rescue:isl.boss?0:1,hp:0,letters:[],bingo:[],missed:[],sel:null,val:'',soat:false,state:'q',retry:false,qs:isl.gen?isl.gen():isl.qs};
   intro(isl,false);
 }
 function intro(isl,locked){
   show('play');
   $('playCard').innerHTML=`<div class="center">${isl.boss?`<svg width="140" height="110" viewBox="-60 -50 120 100">${octo(0,0,1.1)}</svg>`:`<svg width="120" height="100" viewBox="-50 -60 100 100">${pig(0,0,1.3)}</svg>`}</div>
-  <h2 style="margin:4px 0;font-size:28px;line-height:1.1">${isl.boss?'':'Chặng '+isl.id+' – '}${isl.name}</h2>${isl.date?`<p class="note" style="margin:0">Lịch gợi ý: ${isl.date}</p>`:''}
+  <h2 style="margin:4px 0;font-size:28px;line-height:1.1">${isl.boss||isl.id>7?'':'Chặng '+isl.id+' – '}${isl.name}</h2>${isl.date?`<p class="note" style="margin:0">Lịch gợi ý: ${isl.date}</p>`:''}
   <div class="intro">${locked?'Hang Trùm Cuối còn khóa. Con hãy đi qua đủ 6 hòn đảo để lấy 6 mảnh bản đồ nhé!':isl.intro}</div>
   ${locked?'':`<p style="margin:0 0 10px"><b>Luật chơi:</b> chọn hoặc nhập đáp án → bấm <b>“✔ Con đã soát lại”</b> → bấm <b>Kiểm tra</b>. Không cần làm nhanh, chỉ cần đúng và cẩn thận!${isl.boss?'':' Con có 1 thẻ cứu hộ để sửa một câu sai vì ẩu.'}</p>`}
   <div class="row">${locked?'':'<button class="big" id="go">Bắt đầu!</button>'}<button id="back">Về bản đồ</button></div>`;
@@ -262,7 +312,7 @@ function next(){P.i++;P.sel=null;P.val='';P.soat=false;P.state='q';P.used=false;
 function curQ(){return P.qs[P.i]}
 function renderQ(fb=''){
   const q=curQ(),isl=P.isl;
-  let h=`<div class="top"><span>${isl.boss?'Trùm Cuối':'Chặng '+isl.id}${P.retry?' · Tái đấu':''} · Câu ${P.i+1}/${P.qs.length}</span><span>${isl.boss?'':'Thẻ cứu hộ: '+P.rescue}</span></div>`;
+  let h=`<div class="top"><span>${LBL(isl)}${P.retry?' · Tái đấu':''} · Câu ${P.i+1}/${P.qs.length}</span><span>${isl.boss?'':'Thẻ cứu hộ: '+P.rescue}</span></div>`;
   if(isl.boss){const left=20-P.hp;h+=`<div class="row" style="justify-content:space-between;font-weight:800"><span>Máu Bạch Tuộc</span><span>${left}/20 ♥</span></div><div class="hp"><i style="width:${left*5}%"></i></div>`}
   if(isl.msg&&q.L!=null){const m=isl.msg.split('');let k=0;h+=`<div class="letters" aria-label="Mật thư">${m.map(c=>c===' '?'<span class="gap"></span>':`<span>${P.letters[k++]||'?'}</span>`).join('')}</div>`}
   if(isl.bingo&&q.B)h+=`<div class="bingo" aria-label="Bảng Bingo">${isl.bingo.map(n=>`<span class="${P.bingo.includes(n)?'hit':''}">${n}</span>`).join('')}</div>`;
@@ -327,14 +377,14 @@ function finish(){
   <h2 style="margin:0;font-size:28px">Qua ${isl.name}!</h2><p class="stars" aria-label="${stars} sao">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</p>
   <p>Đúng <b>${P.score}/${tot}</b> câu · Lỗi ẩu: <b>${P.wrong}</b></p>
   ${isl.msg?`<div class="intro" style="font-size:22px">Lời nhắn bí mật: <b>${isl.msg}!</b></div>`:''}
-  <div class="intro">Nhận <b>mảnh bản đồ số ${isl.id}</b>! ${P.wrong===0?'Không có lỗi ẩu nào – thuyền trưởng cẩn thận tuyệt vời!':'Lần sau soát lại kỹ hơn để được 3 sao nhé!'}</div>
+  <div class="intro">${isl.id>7?'Nhận thêm sao vàng cho Quần đảo Luyện Thêm!'+(isl.gen?' Chơi lại sẽ có bộ số mới.':''):'Nhận <b>mảnh bản đồ số '+isl.id+'</b>!'} ${P.wrong===0?'Không có lỗi ẩu nào – thuyền trưởng cẩn thận tuyệt vời!':'Lần sau soát lại kỹ hơn để được 3 sao nhé!'}</div>
   <div class="row" style="justify-content:center"><button class="big" id="back">Về bản đồ</button><button id="again">Chơi lại đảo này</button></div></div>`;
   $('back').onclick=home;$('again').onclick=()=>start(isl.id);beep(true);
 }
 
 function parent(){
   show('parent');
-  const rows=ISL.map(i=>{const s=S.isl[i.id],l=s?.last;return `<tr><td>${i.id}. ${i.name}</td><td>${s?'★'.repeat(s.stars):'–'}</td><td>${l?l.score+'/'+l.tot:'–'}</td><td>${l?l.wrong:'–'}</td><td>${l?l.date:'–'}</td></tr>`}).join('');
+  const rows=[...ISL,...BONUS].map(i=>{const s=S.isl[i.id],l=s?.last;return `<tr><td>${i.id>7?'+ ':i.id+'. '}${i.name}</td><td>${s?'★'.repeat(s.stars):'–'}</td><td>${l?l.score+'/'+l.tot:'–'}</td><td>${l?l.wrong:'–'}</td><td>${l?l.date:'–'}</td></tr>`}).join('');
   $('parentCard').innerHTML=`<h2 style="margin:0 0 6px;font-size:28px;line-height:1.1">Góc phụ huynh</h2>
   <p class="note" style="margin:0 0 10px">Kết quả lưu trên máy này. "Lỗi ẩu" là số câu con trả lời sai ở lần đầu – mục tiêu là con số này giảm dần.</p>
   <div class="tw"><table class="t"><tr><th>Chặng</th><th>Sao</th><th>Đúng</th><th>Lỗi ẩu</th><th>Ngày</th></tr>${rows}
